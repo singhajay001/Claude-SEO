@@ -1,11 +1,11 @@
 priority,phase,target,target_url,type,domain_rating,expected_link,effort,cost,how,contact,status,notes
 0,0,Fix 502 on canonical domain,https://trafalgarsupermarket.com.au/,blocker,0,n/a,low,0,Foodlink support ticket,Foodlink account manager,not started,BLOCKS EVERYTHING - 502 Bad Gateway confirmed 2026-12-01
 0,0,Choose canonical domain + 301 the other,,blocker,0,n/a,low,0,DNS/host redirect,owner,not started,trafalgarsupermarket.com.au recommended; 301 trafalgar.net.au to it
-0,0,Lock canonical NAP,backlinks/nap.md,blocker,0,n/a,low,0,Owner decision,owner,not started,Phone and email both conflict - see nap.md
+0,0,Lock canonical NAP,backlinks/nap.md,blocker,0,n/a,low,0,Owner decision,owner,awaiting owner,"Codified in trafalgar-supermarket client/src/lib/business-info.ts; phone set to landline and founding year to 1984 - both need owner confirmation"
 0,0,Reconnect Google Search Console,https://search.google.com/search-console,measurement,0,n/a,low,0,Re-add service account key,owner,not started,MCP reports service-account key missing
 0,0,Add Bing Webmaster Tools,https://www.bing.com/webmasters,measurement,0,n/a,low,0,Verify via GSC import,owner,not started,No Bing account configured
-0,0,Remove VIC 3824 placeholder from repo,client/src/components/admin/content-manager.tsx,hygiene,0,n/a,low,0,Code edit,dev,not started,Wrong-state address in template defaults
-0,0,Add LocalBusiness + GroceryStore schema,,hygiene,0,n/a,medium,0,Dev task,dev,not started,Canonical NAP + sameAs to GBP/social
+0,0,Remove VIC 3824 placeholder from repo,client/src/components/admin/content-manager.tsx,hygiene,0,n/a,low,0,Code edit,dev,done 2026-12-01,"Removed from content-manager and enhanced-checkout (3 places incl. wrong opening hours)"
+0,0,Add LocalBusiness + GroceryStore schema,,hygiene,0,n/a,medium,0,Dev task,dev,done 2026-12-01,"GroceryStore + LiquorStore department + WebSite in app repo; geo and sameAs still to add from verified GBP"
 1,1,Google Business Profile,https://business.google.com,platform,0,nofollow,medium,0,Claim and complete,owner,not started,Highest-value local action. Full categories + 20 photos + products
 1,1,Apple Business Connect,https://businessconnect.apple.com,platform,97,nofollow,low,0,Claim,owner,not started,Feeds Apple Maps and Siri
 1,1,Bing Places for Business,https://www.bingplaces.com,platform,93,nofollow,low,0,Claim,owner,not started,Also feeds Copilot answers
@@ -39,3 +39,6 @@ priority,phase,target,target_url,type,domain_rating,expected_link,effort,cost,ho
 3,3,Local delivery/click-and-collect page,,content,0,n/a,low,0,Write and publish,content,not started,Named suburb list
 3,3,Since 1984 store history page,,content,0,n/a,medium,0,Write and publish,content,not started,Local-press and community-history hook
 3,3,Seasonal bottle shop guides,,content,0,n/a,medium,0,Write and publish,content,not started,Keep alcohol content compliant
+0,0,Apply the same corrections to the live Foodlink site,https://trafalgarsupermarket.com.au,blocker,0,n/a,medium,0,Foodlink CMS / support,owner,not started,"App-repo fixes do NOT reach the live site - Foodlink is a separate hosted store"
+1,1,Submit sitemap.xml in Search Console,https://trafalgarsupermarket.com.au/sitemap.xml,measurement,0,n/a,low,0,GSC Sitemaps,owner,blocked,Needs GSC reconnected and the site returning 200
+1,1,Add geo coordinates and sameAs to schema,client/src/lib/business-info.ts,hygiene,0,n/a,low,0,Copy from verified GBP listing,dev,not started,Deliberately omitted rather than guessed
