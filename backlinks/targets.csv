@@ -1,0 +1,41 @@
+priority,phase,target,target_url,type,domain_rating,expected_link,effort,cost,how,contact,status,notes
+0,0,Fix 502 on canonical domain,https://trafalgarsupermarket.com.au/,blocker,0,n/a,low,0,Foodlink support ticket,Foodlink account manager,not started,BLOCKS EVERYTHING - 502 Bad Gateway confirmed 2026-12-01
+0,0,Choose canonical domain + 301 the other,,blocker,0,n/a,low,0,DNS/host redirect,owner,not started,trafalgarsupermarket.com.au recommended; 301 trafalgar.net.au to it
+0,0,Lock canonical NAP,backlinks/nap.md,blocker,0,n/a,low,0,Owner decision,owner,not started,Phone and email both conflict - see nap.md
+0,0,Reconnect Google Search Console,https://search.google.com/search-console,measurement,0,n/a,low,0,Re-add service account key,owner,not started,MCP reports service-account key missing
+0,0,Add Bing Webmaster Tools,https://www.bing.com/webmasters,measurement,0,n/a,low,0,Verify via GSC import,owner,not started,No Bing account configured
+0,0,Remove VIC 3824 placeholder from repo,client/src/components/admin/content-manager.tsx,hygiene,0,n/a,low,0,Code edit,dev,not started,Wrong-state address in template defaults
+0,0,Add LocalBusiness + GroceryStore schema,,hygiene,0,n/a,medium,0,Dev task,dev,not started,Canonical NAP + sameAs to GBP/social
+1,1,Google Business Profile,https://business.google.com,platform,0,nofollow,medium,0,Claim and complete,owner,not started,Highest-value local action. Full categories + 20 photos + products
+1,1,Apple Business Connect,https://businessconnect.apple.com,platform,97,nofollow,low,0,Claim,owner,not started,Feeds Apple Maps and Siri
+1,1,Bing Places for Business,https://www.bingplaces.com,platform,93,nofollow,low,0,Claim,owner,not started,Also feeds Copilot answers
+1,1,Yelp Australia (existing listing),https://www.yelp.com/biz/trafalgar-supermarket-and-cellars-marsfield,citation,75,nofollow,low,0,Claim existing unclaimed listing,owner,not started,Listing already exists - unclaimed
+1,1,Localsearch,https://www.localsearch.com.au,citation,85,citation,low,0,Free listing,owner,not started,
+1,1,Yellow Pages AU,https://www.yellowpages.com.au,citation,83,citation,low,0,Free listing,owner,not started,
+1,1,TrueLocal,https://www.truelocal.com.au,citation,78,citation,low,0,Free listing,owner,not started,
+1,1,Hotfrog AU,https://www.hotfrog.com.au,citation,72,often followed,low,0,Free listing,owner,not started,
+1,1,My Community Directory,https://www.mycommunitydirectory.com.au,citation,65,citation,low,0,Free listing,owner,not started,Syndicates into some council directories
+1,1,StartLocal,https://www.startlocal.com.au,citation,59,citation,low,0,Free listing,owner,not started,
+1,1,AussieWeb,https://www.aussieweb.com.au,citation,56,citation,low,0,Free listing,owner,not started,
+1,1,Facebook Page,,platform,100,nofollow,low,0,Claim/complete,owner,not started,Entity signal
+1,1,Correct North Epping error,https://magicpin.com/australia/Sydney/North-Epping/Grocery/Trafalgar-Supermarket-And-Cellars/store/243cccc,hygiene,34,n/a,low,0,Correction request,owner,not started,Wrong suburb in circulation
+2,2,Kent Road Public School P&C,https://kentroad-p.schools.nsw.gov.au/school-life/community-involvement,gov,92,followed if listed,medium,low-med,Fete/raffle/breakfast-club sponsorship,kentroadpublicschoolpandc@gmail.com,not started,500m from store. Confirm they publish linked sponsor list
+2,2,Macquarie University Kickstart sponsors,https://students.mq.edu.au/study/new-students/kickstart/sponsors,edu,84,followed if listed,medium,medium,O-Week sponsorship / student discount,Campus Life sponsorship contact,not started,Page already lists local food businesses. GROCERY ONLY - no liquor
+2,2,MQ student club sponsorship,https://students.mq.edu.au/uni-life/clubs-societies/mq-clubs/executive,edu,84,followed if listed,medium,low-med,Sponsor one club,club exec + Student Engagement team,not started,Allowed under affiliation agreement cl.10; needs university review
+2,2,MQ sports club sponsorship,https://sport.mq.edu.au,edu,84,followed if listed,medium,medium,U@MQ sponsorship agreement form,U@MQ / Campus Life,not started,Contract with U@MQ
+2,2,City of Ryde Community Directory,https://www.ryde.nsw.gov.au/Library/Online-Library/Community-Directory,gov,92,unconfirmed,medium,0,Community Directory Form,rydelibrary@ryde.nsw.gov.au,not started,Community orgs/services - needs genuine community-service angle. Form URL and eligibility UNVERIFIED (host blocked in sandbox)
+2,2,Macquarie Park Ryde Business Chamber,https://macquarieparkrydechamber.com.au,local,25,member directory,low,membership fee,Join,chamber,not started,Low DR but relevant; gateway to council and MQ networks
+2,2,Ryde District Mums,https://rydedistrictmums.com.au,local,28,followed likely,low,low,Pitch local offer or event,site contact,not started,Local parenting site with business/event listings
+2,2,West Ryde Chamber of Commerce,https://www.westrydechamber.com.au,local,15,member directory,low,membership fee,Join,chamber,not started,Only if membership is cheap
+2,2,Foodlink store listing,https://www.myfoodlink.com,supplier,58,followed likely,low,0,Ask account manager,Foodlink rep,not started,Easy win - often forgotten
+2,2,Wholesaler/banner store locator,,supplier,73,followed likely,low,0,Ask marketing contact,wholesaler,not started,iga.com.au is DR 73 if trading under that banner - confirm banner first
+2,2,Local sports club sponsorship,,local,0,sponsor page,medium,low-med,Jersey/scoreboard/canteen sponsorship,club secretaries,not started,Cheapest reliable local links in AU
+2,2,Return and Earn site locator,https://returnandearn.org.au,gov-adjacent,63,unconfirmed,medium,0,Apply as return point,Return and Earn,not started,UNVERIFIED whether locator entries carry a followed website link
+3,2,OzHarvest food donation partner,https://www.ozharvest.org,charity,75,unlikely,medium,0,Become donation partner,OzHarvest,not started,Do it for the surplus-stock benefit; link is a bonus
+3,2,Foodbank NSW donation partner,https://www.foodbank.org.au,charity,76,unlikely,medium,0,Become donation partner,Foodbank NSW,not started,As above
+3,2,TAFE NSW work placement,https://www.tafensw.edu.au,edu,75,unlikely,low,0,Host Cert III Retail trainee,TAFE employer liaison,not started,Low link probability; real staffing value
+3,2,Weekend Notes local guide,https://www.weekendnotes.com,editorial,73,followed,medium,0,Pitch local guide piece,contributor/editor,not started,Contributor-written; editorial not paid
+3,3,Macquarie Uni student grocery guide,,content,0,n/a,medium,0,Write and publish,content,not started,The asset that makes MQ pages willing to link
+3,3,Local delivery/click-and-collect page,,content,0,n/a,low,0,Write and publish,content,not started,Named suburb list
+3,3,Since 1984 store history page,,content,0,n/a,medium,0,Write and publish,content,not started,Local-press and community-history hook
+3,3,Seasonal bottle shop guides,,content,0,n/a,medium,0,Write and publish,content,not started,Keep alcohol content compliant
