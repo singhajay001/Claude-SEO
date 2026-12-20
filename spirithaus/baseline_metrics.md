@@ -6,6 +6,8 @@
 |---|---|
 | Google Search Console | **NOT AVAILABLE** — `Service account key file no longer exists at /root/.config/search-console-mcp/service-account.json` |
 | Bing Webmaster Tools | **NOT AVAILABLE** — no account configured |
+| Ahrefs | **NOT AVAILABLE for this domain** — connected, but `subscription: "Free, billed monthly"`, `units_limit_workspace: 0`. Only `public-domain-rating-free` is callable; no keyword, volume, ranking or backlink endpoint. |
+| OpenRush | **NOT AVAILABLE** — `inspect_domain`, `discover_competitors` and `inspect_backlinks` each returned **HTTP 402 Insufficient credits**. Tools are present and need no connection; they need credits, which is a spend, so none was bought. |
 | GA4 | **NOT CONFIGURED** in this session |
 | Shopify order/session analytics | **NOT PULLED** — out of scope of the granted read surface for this pass |
 
@@ -16,6 +18,11 @@ from page structure rather than demonstrated from query data, and the 30/60/90-d
 "before" to compare against. **Restoring GSC access should precede the next pass.**
 
 ## Field Core Web Vitals (CrUX): **NOT AVAILABLE**
+
+Retried on 2026-12-20 after the first HTTP 429. Still rate-limited: *"PageSpeed Insights rate
+limit exceeded. You are using the free tier which is limited to ~100 queries/day."* A
+`PAGESPEED_API_KEY` would raise this to 25,000/day and is free to obtain — recorded in
+`OWNER_DECISIONS.md`.
 
 PageSpeed Insights API returned **HTTP 429 — quota exhausted** on the shared keyless quota.
 No field LCP / INP / CLS. The numbers below are **lab** data and must not be read as field data.

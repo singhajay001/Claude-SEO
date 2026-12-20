@@ -1,6 +1,7 @@
 # STATUS — SPIRITHAUS Project ORGANIC 48
 
-**Last updated:** 2026-12-20, after the owner supplied a replacement Returns & Refunds policy.
+**Last updated:** 2026-12-20, after building the three outstanding brief artifacts
+(`keyword_map.csv`, `competitor_gap.md`, `data/product_change_manifest.csv`).
 
 ## Where this stands
 
@@ -38,6 +39,9 @@ stated plainly rather than dressed up.
 | Performance baseline | **DONE, with caveats** — Lighthouse 5 templates; no field data available |
 | Contact page fix | **DEPLOYED + VERIFIED LIVE** |
 | Returns & refunds policy (owner-supplied) | **DEPLOYED + VERIFIED LIVE** at `/pages/returns` |
+| Product change manifest (377 rows) | **DONE** — `data/product_change_manifest.csv`; zero product fields written |
+| Keyword map (489 rows) | **DONE, demand columns NOT AVAILABLE** — `data/keyword_map.csv` |
+| Competitor gap | **DONE as a feature/trust gap** — `competitor_gap.md`; 3 peers verified by page fetch |
 | Same policy on `/policies/refund-policy` | **BLOCKED** — `shopPolicyUpdate` denied; owner must paste |
 
 ## Next actions, in order

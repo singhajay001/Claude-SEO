@@ -196,9 +196,10 @@ Correlation with a release date is not causation.
 |---|---|
 | `PROJECT_CHARTER.md` | Scope, verified access, decision rights, constraints honoured |
 | `STATUS.md` | Current state, next actions, resume instructions, honest note on the 48h frame |
-| **`OWNER_DECISIONS.md`** | **Start here — 10 decisions, 3 of them P0** |
+| **`OWNER_DECISIONS.md`** | **Start here — 13 decisions, 3 of them P0** |
 | `technical_audit.md` | Crawl findings, catalog reconciliation, structured data, duplication |
 | `baseline_metrics.md` | Lighthouse ×5 with caveats; what is NOT AVAILABLE and why |
+| `competitor_gap.md` | Feature/trust gap vs 3 peers verified by page fetch; why no keyword gap exists |
 | `qa_results.md` | 12 gates with verdicts, tests actually run, and the limits of this QA |
 | `release_manifest.md` | What shipped, what is held, what is blocked |
 | `rollback.md` | The single revert mutation; proof nothing else was written |
@@ -206,6 +207,8 @@ Correlation with a release date is not causation.
 | `patches/terms_of_service.md` | Placeholder resolution, verified values, open questions |
 | `data/url_inventory.csv` | 489 URLs × 19 crawl fields |
 | `data/page_plan.csv` | 489 rows: action, rationale, old, new, evidence, rollback key, status |
+| `data/keyword_map.csv` | 489 rows: theme, intent, derivation basis; demand columns NOT AVAILABLE |
+| `data/product_change_manifest.csv` | 377 rows: per-product issue, action, status; zero fields written |
 | `data/content_sources.csv` | 14 claims: 8 verified and used, 6 omitted as unverifiable |
 | `data/policy_bodies_before_2026-12-20.json` | Verbatim pre-change refund policy body |
 | `data/raw_crawl_2026-12-20.csv` | Raw crawl output |

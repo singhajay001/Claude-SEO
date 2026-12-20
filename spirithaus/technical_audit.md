@@ -113,3 +113,59 @@ The storefront serves full content to crawlers without an interstitial blocking 
 `PeopleAudience suggestedMinAge 18` is declared in structured data and the 18+ legal notice
 appears sitewide. Consistent with Google's intrusive-interstitial guidance. **Nothing changed —
 no age control was weakened, bypassed or cloaked.**
+
+---
+
+## Addendum — 2026-12-20, product image re-classification
+
+Re-ran the product image audit against a freshly fetched `products.json` (377 products, matching
+the sitemap and the earlier count) to confirm the published figures before building
+`data/product_change_manifest.csv`.
+
+### The two classifiers disagreed, and the disagreement was informative
+
+| Classifier | Clean | Icon as extra gallery image | Icon only, no photograph |
+|---|---|---|---|
+| By image **dimension** (256×256) | 347 | 19 | 11 |
+| By icon **filename** (`icon-256-256-true`) | **354** | **15** | **8** |
+
+The filename test is authoritative and **reproduces the figures already published** — the counts
+in `final_report.md`, `page_plan.csv` and `OWNER_DECISIONS.md` are correct and were not revised.
+
+The dimension test was over-counting because **31 images are 256×256 but only 27 are the icon**.
+The other 4 are named after the actual product (`glenfiddich-12-year-old.png`,
+`chivas-regal-18.png`, `benriach-the-original-ten.png`, `jameson-black-barrel.png`), plus
+`lagavulin-16-year-old-2.png`, `hakushu-12-year-old-3.png` and `yamazaki-12-year-old-3.png` as
+secondary gallery images.
+
+### New finding: 3 products whose only photograph is 256×256
+
+A real defect sitting underneath the icon problem, and distinct from it.
+
+| Handle | Price | In stock | Largest image |
+|---|---|---|---|
+| `glenfiddich-12-year-old` | $79.99 | yes | 256×256 |
+| `chivas-regal-18` | $129.99 | yes | 256×256 |
+| `benriach-the-original-ten` | $99.99 | yes | 256×256 |
+
+These have a genuine product photograph — it is simply far too small for a product page.
+**Nothing was generated, substituted or upscaled.** Recorded as decision 12.
+
+### New finding: blog index H1 is generic
+
+`/blogs/news` renders `<h1>News</h1>` while its SEO title —
+*"Spirits & Wine Guides — Whisky, Gin, Tequila | SPIRITHAUS"* — targets the theme well. The H1
+derives from the Shopify blog title, so renaming it would also change navigation labels.
+**Proposed, not applied.**
+
+Found by the `title_targets_primary_theme` check in `data/keyword_map.csv`, which flagged 7 of
+489 URLs. The other 6 are benign: 3 are the unconfigured policy slots that 404, and 3 are
+synonym cases (`Gifting`/`Gift Bottles`, `Premium & Collabs`/`Bar Collaborations`,
+`frontpage` which canonicalises to `/`).
+
+### Products written
+
+**Zero.** No price, SKU, stock, variant, image, title, description or metafield was written on
+any of the 377 products. `data/product_change_manifest.csv` records
+`fields_written_by_this_project = NONE` on every row, and price, SKU, stock and variant counts
+were re-verified unchanged against live data.

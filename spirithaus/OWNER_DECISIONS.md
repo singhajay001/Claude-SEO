@@ -189,3 +189,79 @@ product rich-result and Shopping eligibility.
 in the gallery carrying bottle-describing alt text (e.g. *"Talisker Skye Single Malt Whisky,
 700mL"* on an icon). Deleting media across 15 records is a multi-record destructive write, so
 it is **proposed, not applied**. Say the word and it is one batch.
+
+---
+
+## 11. **P1 — No search-data source is reachable; one costs money, one is free**
+
+Four sources were tried on 2026-12-20. All four failed:
+
+| Source | Result |
+|---|---|
+| Google Search Console | Service-account key missing from this session |
+| Bing Webmaster Tools | No account configured |
+| Ahrefs | Connected, but plan is `Free` with `units_limit_workspace: 0` |
+| OpenRush | **HTTP 402 Insufficient credits** |
+
+The consequence is concrete: **there is no organic baseline for this site.** No query, impression,
+position or click figure exists in any artifact, and none was estimated. `keyword_map.csv` has
+489 fully-populated rows of themes and intents derived from on-site evidence, but its
+`monthly_search_volume`, `keyword_difficulty` and `current_position` columns all read
+NOT AVAILABLE. `competitor_gap.md` is a feature and trust-signal gap, not a keyword gap.
+
+Two routes out, and they are not equivalent:
+
+1. **Restore the Search Console service-account key — free, and the higher value.** It gives real
+   queries, impressions, positions and clicks *for this site*, which is the actual baseline the
+   30/60/90 framework needs. Nothing else substitutes for it.
+2. **Top up OpenRush — a spend, roughly 120–150 credits for a first pass.** It unlocks
+   `compare_keyword_coverage` against the three verified peers, `inspect_search_visibility` and
+   `compare_backlink_gap`. Useful, but it measures the market, not your own performance.
+
+**No credits were purchased and no spend was made.** Per the brief, that needs approval.
+If you only do one, do the free one.
+
+### Also free: a PageSpeed Insights API key
+
+Field Core Web Vitals (CrUX) are NOT AVAILABLE because the PageSpeed Insights API rate-limited
+every request on the free anonymous tier (~100/day), on the first attempt and again on retry.
+Setting a `PAGESPEED_API_KEY` raises this to 25,000/day and the key is free from the Google
+Cloud console. Until then, only Lighthouse **lab** scores exist — real-user performance for this
+site is unmeasured.
+
+---
+
+## 12. **P2 — 3 products have a genuine photograph, but at 256×256**
+
+Separate from decision 4 and decision 10, and found by re-checking the classifier: those two
+items concern the *site icon* standing in for a photo. These three have a real product
+photograph that is simply far too small for a product page.
+
+- `glenfiddich-12-year-old` — $79.99, in stock
+- `chivas-regal-18` — $129.99, in stock
+- `benriach-the-original-ten` — $99.99, in stock
+
+**Nothing was generated or upscaled.** A substitute bottle image would breach the brief. These
+need the real photograph at a usable resolution, from you or the supplier.
+
+Worth recording how this surfaced: classifying images by *dimension* (256×256) reported
+347/19/11, while classifying by the icon's actual *filename* reported 354/15/8. The filename
+test is authoritative and matches the figures already published — the dimension test was
+wrongly counting these three real photos as icons. The published counts did not change; this
+third, smaller defect was found underneath them.
+
+---
+
+## 13. **P1 — No customer reviews exist, and the only honest fix costs money**
+
+SPIRITHAUS publishes no rating or review on any of its 377 products. The Whisky List, a
+verified peer, publishes named and dated customer reviews and actively solicits more.
+
+**No reviews were invented and none ever will be.** Fabricated ratings would breach the brief,
+Australian Consumer Law and Google's structured-data policy. `aggregateRating` markup must stay
+absent until genuine reviews exist — emitting it without them is exactly the deceptive markup
+the brief forbids.
+
+The only legitimate route is collecting real post-purchase reviews, which needs an app, which
+is **a spend requiring your approval**. Until then this gap stands, and it is recorded rather
+than papered over.

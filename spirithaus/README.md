@@ -23,8 +23,9 @@ retailer trading under NSW packaged liquor licence LIQP700301260.
 | [`qa_results.md`](qa_results.md) | 12 gates, tests run, limits of the QA |
 | [`release_manifest.md`](release_manifest.md) | Shipped / held / blocked |
 | [`rollback.md`](rollback.md) | The single revert mutation |
+| [`competitor_gap.md`](competitor_gap.md) | Feature/trust gap vs 3 verified peers + why no keyword gap exists |
 | [`patches/`](patches/) | Ready-to-apply policy patches |
-| [`data/`](data/) | 489-URL inventory, page plan, claim sources, raw crawl |
+| [`data/`](data/) | 489-URL inventory, page plan, keyword map, product manifest, claim sources, raw crawl |
 | [`tools/crawl.py`](tools/crawl.py) | The crawler, so the numbers can be re-derived |
 
 ## Headline findings (2026-12-20)
@@ -64,8 +65,14 @@ verbatim snapshots.
 
 - **Google Search Console: NOT AVAILABLE** — service-account key missing. No organic baseline exists.
 - **Bing Webmaster Tools: NOT AVAILABLE** — no account configured.
+- **Ahrefs: NOT AVAILABLE for this domain** — connected, but plan is `Free` with
+  `units_limit_workspace: 0`. Only `public-domain-rating-free` works; no keyword, volume or
+  ranking endpoint can be called.
+- **OpenRush: NOT AVAILABLE** — tools exist and need no connection, but every call returned
+  **HTTP 402 Insufficient credits**. Credits are a spend, so none was purchased.
 - **GA4: NOT CONFIGURED** in this session.
-- **CrUX field data: NOT AVAILABLE** — PageSpeed Insights API quota exhausted (HTTP 429).
+- **CrUX field data: NOT AVAILABLE** — PageSpeed Insights API quota exhausted (HTTP 429);
+  retried 2026-12-20 and still rate-limited.
 - **Shopify theme files: ACCESS DENIED** — connector needs reconnecting with theme permissions.
 - **Shopify legal policies: ACCESS DENIED** — `shopPolicyUpdate` requires the
   `write_legal_policies` scope. Policy records must be edited by hand in admin.
