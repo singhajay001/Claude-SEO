@@ -118,6 +118,7 @@ Every one re-fetched from the live site after the change.
 | R-009 | `starward-two-fold` media alt text realigned to the corrected title | String found in live rendered HTML. Alt-text audit across the catalogue found **no defect** — see technical_audit.md |
 | R-010 | RTD + flavoured liqueur reclassified out of Whisky (retag; all collections are rule-based) | Whisky 60→58, Canned Cocktails 13→14, Liqueurs 7 unchanged. Live pages confirm. Prices, SKUs, inventory, variants, handles all unchanged |
 | R-011 | `espolon-tequila-reposado` media alt realigned to the corrected brand spelling | `userErrors: []`, alt field only |
+| R-012 | Chivas Regal 12 duplicate resolved: one product, one price, one URL | 301 single hop to `/products/chivas-regal-12`; survivor 200, 1 H1, self-canonical, **one offer $59.99 InStock**, `gtin13` restored; duplicate DRAFT not deleted; retired URL out of sitemap; all internal links repointed. **No price written** |
 
 ## 2. Implemented but awaiting verification
 

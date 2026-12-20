@@ -157,3 +157,35 @@ mutation {
   { files { ... on MediaImage { id alt } } userErrors { field message } }
 }
 ```
+
+---
+
+## R-012 — Restore the Chivas Regal 12 duplicate
+
+Run in this order. Nothing was deleted, so this is a full restore.
+
+```graphql
+# 1. Republish the retired record
+mutation { productUpdate(product: {
+  id: "gid://shopify/Product/10320668623094",
+  status: ACTIVE,
+  tags: ["blended", "duplicate-do-not-publish", "gifting", "spirits", "whisky"]
+}) { product { id status } userErrors { field message } } }
+
+# 2. Revert the survivor's consolidation
+mutation { productUpdate(product: {
+  id: "gid://shopify/Product/9512977694966",
+  tags: ["scotch", "spirits", "whisky"],
+  seo: { title: "Chivas Regal 12 Year Old 700ml | Speyside | SPIRITHAUS", description: "" }
+}) { product { id tags } userErrors { field message } } }
+
+# 3. Revert the barcode to 12-digit UPC-A (drops gtin13 again — intended by this revert)
+mutation { productVariantsBulkUpdate(
+  productId: "gid://shopify/Product/9512977694966",
+  variants: [{ id: "gid://shopify/ProductVariant/51572062879990",
+               barcodes: [{ value: "080432402931" }] }]
+) { productVariants { id barcodes(first: 2) { nodes { value } } } userErrors { field message } } }
+```
+
+Then delete the redirect in **admin → Content → URL Redirects**, or:
+`urlRedirectDelete(id: "gid://shopify/UrlRedirect/625914314998")`

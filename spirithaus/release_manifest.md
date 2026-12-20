@@ -262,3 +262,67 @@ regulated product fact. If you want ABV published, read it off the bottle.
 spelling corrected in R-008. `userErrors: []`. Only the `alt` field changed.
 
 **Rollback:** `fileUpdate(files: [{ id: "gid://shopify/MediaImage/38980567630070", alt: "Espolón Tequila Reposado, 700mL" }])`
+
+---
+
+## R-012 — Chivas Regal 12 duplicate resolved
+
+**Deployed and independently verified. 2026-12-20.** One purchasable product, one approved
+price, one authoritative URL.
+
+**Identity — same physical product, confirmed.** Barcodes `080432402931` (UPC-A) and
+`0080432402931` (EAN-13) are the **same GTIN**, zero-padded. Both 700 mL. Recorded cost per
+item **$52.49 on both**. Neither record published an ABV, so there was no conflict to
+resolve.
+
+**Evidence for the survivor — `chivas-regal-12` retained:**
+
+| | `chivas-regal-12` (kept) | long handle (retired) |
+|---|---|---|
+| Created / published | 2026-09-01 / **2026-09-01** | 2026-09-26 / 2026-11-27 |
+| Price | **$59.99** (the preferred price) | $76.99 |
+| Media | **4 images** incl. packaging box, 1366×1707 | 1 image |
+| Description | Strathisla provenance, tasting notes, serves | shorter, generic |
+| Vendor | **Chivas Brothers** (correct company) | "Chivas Regal" (brand, not company) |
+| SKU | `SH-SCW-CHIVAS-REGAL-12-700` (matches Scotch collection) | `SH-WHY-CHIVAS-REGAL-12-700` |
+| Orders | **none** | **none** |
+
+Published nearly **3 months longer**, materially better content, correct vendor, and
+already at the preferred price — so retaining it required **no price write at all**.
+
+**Sales history:** verified that the store has 10 orders and the `sku:` filter works, then
+confirmed **neither SKU has ever been ordered**. Nothing to preserve from sales, and no
+evidence from sales favouring either record.
+
+**Actions, in order:**
+1. `urlRedirectCreate` `/products/chivas-regal-12-year-old-blended-scotch-whisky-700ml` →
+   `/products/chivas-regal-12`. Created **before** retiring, so there was no 404 window.
+2. Consolidated onto the survivor: added `gifting` tag (the retired record held that
+   placement, and this product ships in a box) and the retired record's meta description
+   (the survivor had none). **No photography copied** — the survivor already has 4 images
+   at equal or better resolution; the retired record's single bottle shot added nothing.
+3. Retired the duplicate: **`status: DRAFT`, not deleted.** Tagged
+   `retired-duplicate-301-to-chivas-regal-12`; `duplicate-do-not-publish` removed as now
+   redundant.
+4. Normalised the survivor's barcode UPC-A → EAN-13. **This fixed a regression my own
+   consolidation caused**: the theme emits `gtin13` only for 13-digit barcodes (verified —
+   `patron-silver` at 12 digits emits none, `monkey-shoulder` at 13 emits), so retiring the
+   13-digit record would have dropped `gtin13` from the site entirely for this product.
+
+**Verification, all live:**
+
+| Check | Result |
+|---|---|
+| Retired URL | **HTTP 301**, `location: /products/chivas-regal-12`, **1 hop**, final 200 |
+| Survivor | HTTP 200, **1 H1**, self-canonical |
+| Price | **one distinct offer: $59.99 AUD, InStock** |
+| `gtin13` | `0080432402931` at product **and** offer level — restored |
+| Brand | Chivas Brothers, intact |
+| Sitemap | survivor present, **retired URL absent** |
+| Internal links | `/collections/gifting`, `/collections/scotch-whisky`, `/collections/whisky` → survivor only, **0 to the retired URL** |
+| Preserved | SKUs, barcodes, prices, inventory, order history, product IDs — all intact on both records |
+
+**Price NOT changed.** The $59.99 preference was satisfied by retaining the record already
+at that price. **Open for the owner:** at the recorded $52.49 cost, $59.99 is a **12.5%
+gross margin** ($7.50); $76.99 would be 31.8% ($24.50). Whether 12.5% is acceptable is a
+commercial decision and is not mine — see decision #18.
