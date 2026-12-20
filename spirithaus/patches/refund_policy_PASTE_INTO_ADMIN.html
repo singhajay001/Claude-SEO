@@ -1,17 +1,28 @@
 <!--
-  SPIRITHAUS — Returns & Refunds Policy (owner-supplied, 2026-12-20)
+  SPIRITHAUS - REFUND POLICY - PASTE-READY HTML
+  =============================================
+  Source: the live, already-deployed body of /pages/returns, read from the Shopify
+  Admin API on 2026-12-20 (Page/133808652534, updatedAt 2026-12-20T07:34:56Z).
+  This is byte-for-byte what customers already read at /pages/returns.
 
-  WHERE THIS GOES:
-    Shopify admin > Settings > Policies > Refund policy
+  WHERE THIS GOES: Shopify admin > Settings > Policies > Refund policy
     https://admin.shopify.com/store/1312wd-hk/settings/legal
+  HOW: click into the Refund policy field, switch the editor to HTML/source view (<>),
+       select all, delete, paste everything BELOW this comment block, then Save.
 
-  WHY YOU HAVE TO PASTE IT:
-    The Shopify connector used for this project lacks the `write_legal_policies`
-    access scope, so shopPolicyUpdate is denied. Nothing was written to the
-    policy. This exact markup is already live at /pages/returns.
+  WHY BY HAND: shopPolicyUpdate requires the write_legal_policies access scope, which this
+  connector does not have. The mutation was attempted once and refused, so nothing was
+  written and there is no half-applied state.
 
-  PASTE EVERYTHING BELOW THIS COMMENT. Use the editor's "<>" / Show HTML view,
-  otherwise the tags will be escaped and you will reproduce the original bug.
+  WHY IT MATTERS: /policies/refund-policy is the copy linked from CHECKOUT. Until this is
+  pasted it still serves the old text, which contradicts the policy you supplied:
+    - a 30-day change-of-mind window against your 14-day one
+    - an unfilled [INSERT RETURN ADDRESS] placeholder
+    - raw markdown rendering as literal ** and ## on the page
+    - an EU cooling-off clause that does not apply to an Australian retailer
+    - "unworn or unused, with tags" clothing language
+
+  AFTER PASTING, verify with:  python3 -I tools/verify_policies.py
 -->
 <p>At SPIRITHAUS, we take pride in the quality, authenticity and careful handling of every product we supply. If something is not right with your order, we are committed to resolving it fairly and promptly.</p>
 
@@ -69,6 +80,11 @@
 <p>All alcohol deliveries are subject to applicable responsible supply requirements and our <a href="/pages/delivery">Delivery Policy</a>.</p>
 <p>If a delivery cannot be completed, please refer to our <a href="/pages/delivery">Delivery</a> and <a href="/pages/photo-id-on-delivery">Photo ID on Delivery</a> policies for the applicable redelivery arrangements.</p>
 <p>Nothing in those arrangements limits your statutory consumer rights.</p>
+
+<h2>Orders placed before this policy</h2>
+<p>This policy applies to orders placed on or after 20 December 2026.</p>
+<p>Where your order was placed before that date, we will honour the returns and refunds terms that applied at the time of your purchase wherever those terms are more favourable to you than this policy.</p>
+<p>Nothing in this policy reduces or removes any entitlement you had already accrued, and nothing in it limits your rights under Australian Consumer Law.</p>
 
 <h2>Contact us</h2>
 <p>For returns, refunds, cancellations or assistance with your order, please contact our customer service team.</p>
