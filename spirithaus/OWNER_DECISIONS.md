@@ -330,3 +330,78 @@ Lagavulin and Yamazaki.
 Moving these into their own collections would sharpen the premium positioning and the
 topical focus of the whisky collection. **Costs nothing, needs no access, no theme work** —
 it is purely a merchandising decision, which is why it is yours and not mine.
+
+---
+
+## 18. Duplicate product URLs — one has a live price conflict
+
+Three ACTIVE products are tagged `duplicate-do-not-publish`. **The tag is being ignored —
+all three are published and live right now.** They are not the same kind of problem.
+
+**a) Chivas Regal 12 — a genuine duplicate, and this one needs attention today.**
+
+| URL | SKU | Price |
+|---|---|---|
+| `/products/chivas-regal-12` | `SH-SCW-CHIVAS-REGAL-12-700` | **$59.99** |
+| `/products/chivas-regal-12-year-old-blended-scotch-whisky-700ml` | `SH-WHY-CHIVAS-REGAL-12-700` | **$76.99** |
+
+Same bottle, same 700 mL, both live, **$17.00 apart**. A customer can land on either page
+and be quoted a different price for the same product. That is a trust problem before it is
+an SEO problem, and the two URLs also compete for the same search query.
+
+**I need you to tell me which price is correct and which URL to keep.** Then the other gets
+a 301 redirect to it so the link equity and any existing rankings carry across. I have not
+touched either, because unpublishing or merging products needs your approval and the
+pricing question is yours to answer.
+
+**b) The two 1L products are mislabelled, not duplicates.**
+
+`jim-beam-white-label-bourbon-1l` (1 L, $86.99) against `jim-beam-white-label` (700 ml,
+$52.99), and `jack-daniels-old-no-7-tennessee-whiskey-1l` (1 L, $108.99) against
+`jack-daniels-old-no-7` (700 ml, $64.99). Different volumes at proportionate prices —
+these look like legitimate separate products that someone tagged wrongly.
+
+**Probably just remove the `duplicate-do-not-publish` tag from these two.** Confirm and I
+will. Alternatively, if they genuinely should be down, say so — but they are live and
+selling now, so leaving the contradiction unresolved is the worst of the three options.
+
+## 19. Patrón XO Cafe — volume confirmed, "discontinued" needs a better source
+
+**Volume: 750 mL is correct. Confirmed.** The Shopify barcode is `0721733000036`; the
+Australian retailer listing carrying that same GTIN (`721733000036`) is the **750 mL**
+one. SKU `SH-TEQ-PATRON-XO-CAFE-750` agrees. **No change needed** — and this vindicates
+not changing it earlier on the unverified claim that 750 mL was a US-only format.
+
+**On "discontinued":** you asked me not to claim it without current reliable evidence. I
+agree with the caution, so to be precise about what I actually have — four Australian
+retailers label it discontinued, including one whose barcode matches SPIRITHAUS's exactly.
+That is consistent and current, but it is all **secondary** sourcing. I have **no
+statement from Bacardi or an Australian distributor.**
+
+So: good enough to record as a finding, **not good enough to publish on the product page.**
+Nothing has been added to the site. If you want "discontinued — final stock" on the page,
+confirm it with your supplier first; it is a strong and honest selling point, but only if
+it is true.
+
+Also worth noting: `productType` is **"Tequila"** on a coffee liqueur. Minor, and I have
+not changed it because the tag `liqueurs` already classifies it correctly.
+
+## 20. Tequila Blu — identity confirmed, expression still unconfirmed
+
+**Your barcode lead checks out exactly.** Shopify variant barcode `9329982019802` matches
+the Liquid Mix unit barcode you supplied, character for character. SKU `SH-TEQ-BLU-700`
+confirms 700 mL. **Identity is now established** — this was previously the only one of the
+eight where the product itself could not be named.
+
+**But "Reposado, 38% ABV" is not confirmed, and may be wrong.** The product is titled
+plainly "Tequila Blu" with no expression, and SPIRITHAUS's own description — *"Clean and
+smooth, with cooked agave at the centre and a soft finish"* — describes an **unaged**
+spirit. It mentions no oak, barrel or ageing anywhere. If it were a reposado, that
+description would be unusual.
+
+**Read it off the rear label.** That settles expression and ABV at once, and it is the same
+shot the photography register already calls for. I have published neither "Reposado" nor
+"38%", because both would be guesses about a regulated product fact.
+
+What SPIRITHAUS's own copy does establish: 100% blue agave (not a mixto), ASM Liquor,
+distilled in Mexico, master distiller Agustín Sánchez.

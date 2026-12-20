@@ -188,3 +188,77 @@ Only the `alt` field changed. The image file, its product association, position 
 **No wider alt-text remediation was deployed, because the audit found no defect to
 remediate.** See the alt-text addendum in `technical_audit.md` — in particular, that
 `/products.json` reports null alt for every image and must not be used for this audit.
+
+---
+
+## R-010 — Product reclassification: RTD and flavoured liqueur out of Whisky
+
+**Deployed and independently verified. 2026-12-20.**
+
+**Mechanism matters here.** All 41 collections on this store are **rule-based**
+(`CollectionConditionsSource`), not manual. There is no "add to collection" operation to
+perform. Membership is driven entirely by tags:
+
+- `/collections/whisky` = products tagged `whisky`
+- `/collections/canned-cocktails` = products tagged `canned`
+- `/collections/liqueurs-aperitifs` = products tagged `liqueurs`
+
+So a reclassification is a **retag**. Only the `tags` field was written on each product.
+
+| Product | Tags before | Tags after |
+|---|---|---|
+| `canadian-club-lemon-crush` | `ready-to-drink`, **`whisky`** | `ready-to-drink`, **`canned`** |
+| `sheep-dog-peanut-butter-whiskey-700ml` | `flavoured`, `liqueurs`, `new`, `shots`, `spirits`, **`whisky`** | `flavoured`, `liqueurs`, `new`, `shots`, `spirits` |
+
+Both returned `userErrors: []`.
+
+**Sheep Dog needed less work than proposed.** Its `productType` was **already `Liqueur`**
+and it was **already tagged `liqueurs`**, so it was already in Liqueurs & Aperitifs. The
+only defect was the stray `whisky` tag putting it in the premium whisky collection as
+well. Classification confirmed from its own description: *"bottled below full whiskey
+strength and squarely in the flavoured spirits category."*
+
+**Only one Canadian Club product existed, not three.** The "6-pack" and "Carton of 24"
+seen on the collection page are **variants** of a single product, not separate products.
+
+### Post-change verification
+
+Rule-based collections recalculate asynchronously; membership was re-read after the
+recalculation completed, then confirmed against live pages.
+
+| Check | Result |
+|---|---|
+| `/collections/whisky` count | 60 → **58** in admin |
+| `/collections/canned-cocktails` count | 13 → **14** |
+| `/collections/liqueurs-aperitifs` count | **7, unchanged** (Sheep Dog was already a member) |
+| Canadian Club memberships | `canned-cocktails`, `under-50` — **`whisky` gone** |
+| Sheep Dog memberships | `spirits`, `liqueurs-aperitifs`, `new-this-month` — **`whisky` gone** |
+| Live `/collections/whisky` | "Canadian Club", "Sheep Dog", "Peanut Butter", "Lemon Crush" — **all absent**; page reads **56 products** (58 less 2 DRAFT — consistent) |
+| Live `/collections/canned-cocktails` | Canadian Club **present** |
+| Live `/collections/liqueurs-aperitifs` | Sheep Dog **present** |
+| Canadian Club PDP | HTTP 200, 1 H1, offers **$36.00 and $120.00 InStock**, JSON-LD Product+Offer+BreadcrumbList+LiquorStore+Organization intact |
+| Sheep Dog PDP | HTTP 200, 1 H1, offer **$61.99 InStock**, same JSON-LD set intact |
+| SKUs | `SH-RTD-CC-LEMON-CRUSH-6PK`, `SH-RTD-CC-LEMON-CRUSH-24PK`, `SH-LIQ-SHEEP-DOG-PEANUT-BUTTER-700` — **all unchanged** |
+| Inventory | 10 / 3 / 0 — **unchanged** |
+| Handles, prices, variant identities, status | **all unchanged**; 0 JSON-LD parse errors |
+
+Preserved exactly as required: handles, prices, inventory, SKUs, variant identities.
+
+### Sheep Dog ABV — nothing to correct
+
+You asked for the ABV to be verified against the current stock label because Australian
+variants may differ. **No ABV is published anywhere on this product** — not in the title,
+not in the SEO title, not in the description, which says only "bottled below full whiskey
+strength". There is therefore **no incorrect claim on the site to fix**, and that is the
+safe state.
+
+No ABV figure was added. Adding one without the label in hand would be inventing a
+regulated product fact. If you want ABV published, read it off the bottle.
+
+## R-011 — Espolòn media alt text
+
+**Deployed and verified.** `gid://shopify/MediaImage/38980567630070`:
+`Espolón Tequila Reposado, 700mL` → `Espolòn Tequila Reposado, 700mL`, matching the brand
+spelling corrected in R-008. `userErrors: []`. Only the `alt` field changed.
+
+**Rollback:** `fileUpdate(files: [{ id: "gid://shopify/MediaImage/38980567630070", alt: "Espolón Tequila Reposado, 700mL" }])`

@@ -228,3 +228,77 @@ every one of the 532 images has it. No evidence of a gap was found in the sample
 700mL" after the R-008 title correction. That inconsistency was mine, introduced by
 changing the title without the alt. Corrected via `fileUpdate` and **confirmed live** —
 see R-009.
+
+---
+
+## Addendum — closure review findings (2026-12-20)
+
+Three findings from the independent closure review. **Two are corrections to my own
+earlier conclusions.** None was acted on without verification.
+
+### 1. NEW — duplicate product URLs, one with a live price conflict
+
+Three ACTIVE products carry the tag `duplicate-do-not-publish`. The tag is being ignored:
+all three are published and live. Checked each against its apparent counterpart.
+
+**A genuine duplicate, and the most serious finding of the review:**
+
+| Handle | SKU | Price | Status |
+|---|---|---|---|
+| `chivas-regal-12` | `SH-SCW-CHIVAS-REGAL-12-700` | **$59.99** | ACTIVE |
+| `chivas-regal-12-year-old-blended-scotch-whisky-700ml` | `SH-WHY-CHIVAS-REGAL-12-700` | **$76.99** | ACTIVE, tagged `duplicate-do-not-publish` |
+
+Same bottle, same 700 mL volume, **two live URLs, a $17.00 price difference**. This is
+worse than a duplicate-content problem: a customer can reach either page and see a
+different price for the same product. It is a trust and conversion defect first and an SEO
+defect second, and the two URLs also compete against each other for the same query.
+
+**The other two are NOT duplicates — the tag is wrong:**
+
+| Handle | Volume | Price |
+|---|---|---|
+| `jim-beam-white-label` | 700 ml | $52.99 |
+| `jim-beam-white-label-bourbon-1l` | **1 L** | $86.99 |
+| `jack-daniels-old-no-7` | 700 ml | $64.99 |
+| `jack-daniels-old-no-7-tennessee-whiskey-1l` | **1 L** | $108.99 |
+
+Different volumes at proportionate prices — these are legitimate separate products that
+have been mislabelled `duplicate-do-not-publish`. The tag should probably come off rather
+than the products coming down.
+
+**Not actioned.** Unpublishing or merging products needs approval, which owner decision #2
+explicitly withheld. Escalated as decision #18.
+
+### 2. CORRECTION — the GTIN gap is a data gap, not a markup defect
+
+Earlier finding: *"250/377 offers lack GTIN/MPN."* The count stands, but the **cause was
+not established** and the implied fix was imprecise.
+
+Verified on live pages: **`gtin13` is emitted correctly at both product level and offer
+level wherever a barcode exists on the variant** — confirmed on `monkey-shoulder`,
+`don-julio-blanco` and `amrut-fusion`. `canadian-club-lemon-crush` emits no `gtin` purely
+because its two variants have **no barcode entered** (`barcodes: { nodes: [] }`).
+
+So the theme and schema are doing their job. **The gap is missing barcode data in Shopify,
+nothing else.** Entering barcodes closes it with no template work. Notably, **all eight
+photography-blocked products already have barcodes** — see `photography_register.md`.
+
+### 3. CORRECTION — zero inventory quantities are not out-of-stock
+
+An audit of inventory would report that the large majority of ACTIVE products have
+`inventoryQuantity: 0` while `availableForSale: true` and schema says `InStock`. That
+reads like a serious availability-mismatch problem. **It is not.**
+
+`inventoryItem.tracked` is **`false`** on every zero-quantity variant checked
+(`lagavulin-16-year-old`, `patron-xo-cafe`, `tequila-blu`,
+`sheep-dog-peanut-butter-whiskey-700ml`) and **`true`** on every variant carrying a real
+quantity (`don-julio-blanco` 13, `canadian-club-lemon-crush` 10 and 3).
+
+When inventory is untracked, `inventoryQuantity` is **meaningless** — it reads 0 whatever
+is on the shelf — and `InStock` is the correct and honest value. There is no mismatch and
+nothing to fix. Logged as measurement artefact #4.
+
+The one genuine observation: because most of the catalogue is untracked, `InStock` is
+published unconditionally and will never go false. That is a stock-accuracy risk over time
+rather than a present error, and changing inventory tracking is off-limits without
+approval.

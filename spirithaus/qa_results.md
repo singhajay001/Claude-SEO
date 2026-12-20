@@ -70,3 +70,25 @@ HTML — alt text is present, descriptive, and rendered by the theme. See the ad
 
 **Rule:** audit alt text via the Admin API or rendered HTML. **Never via
 `/products.json`.**
+
+---
+
+## Measurement artefact #4 — zero inventory quantity does not mean out of stock
+
+**Symptom:** an inventory audit reports that the large majority of ACTIVE products have
+`inventoryQuantity: 0` while `availableForSale` is `true` and structured data says
+`InStock` — apparently a serious availability-mismatch problem across the catalogue.
+
+**Cause:** `inventoryItem.tracked` is **false** for those variants. Shopify reports
+`inventoryQuantity: 0` for every untracked variant regardless of actual stock.
+
+**Reality:** verified — `tracked: false` on every zero-quantity variant sampled, and
+`tracked: true` on every variant with a real quantity. For untracked variants `InStock` is
+the correct value. **No mismatch, nothing to fix.**
+
+**Rule:** always read `inventoryItem.tracked` before drawing any conclusion from
+`inventoryQuantity`. On this store, 0 usually means "not counted", not "none left".
+
+This is the fourth such artefact, after the Lighthouse `errors-in-console` false positive,
+the self-inflicted HTTP 429, and `/products.json` returning null alt text. Every one of
+them would have been published as a site defect if it had not been checked.

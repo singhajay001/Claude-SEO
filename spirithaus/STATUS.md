@@ -116,6 +116,8 @@ Every one re-fetched from the live site after the change.
 | R-007 | Site icon detached from 16 product-media slots across 15 products | Icon-as-extra 15 → 0; clean 354 → 369; 0 icons in any JSON-LD; featuredMedia unchanged on all 15; 0 price/SKU drift |
 | R-008 | 2 product titles corrected (producer-verified) | Both live, 1 H1 each, JSON-LD matches, AU$74.99 / AU$76.99 and InStock all unchanged |
 | R-009 | `starward-two-fold` media alt text realigned to the corrected title | String found in live rendered HTML. Alt-text audit across the catalogue found **no defect** — see technical_audit.md |
+| R-010 | RTD + flavoured liqueur reclassified out of Whisky (retag; all collections are rule-based) | Whisky 60→58, Canned Cocktails 13→14, Liqueurs 7 unchanged. Live pages confirm. Prices, SKUs, inventory, variants, handles all unchanged |
+| R-011 | `espolon-tequila-reposado` media alt realigned to the corrected brand spelling | `userErrors: []`, alt field only |
 
 ## 2. Implemented but awaiting verification
 

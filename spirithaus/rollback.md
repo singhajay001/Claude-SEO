@@ -128,3 +128,32 @@ mutation {
 ```
 
 Note `b` restores the **acute** accent (Espol**ó**n), which is what was live before.
+
+---
+
+## R-010 — Revert the reclassification
+
+Restores both tag sets exactly. Collections recalculate automatically within ~1 minute.
+
+```graphql
+mutation {
+  cc: productUpdate(product: {
+    id: "gid://shopify/Product/10428853256438",
+    tags: ["ready-to-drink", "whisky"]
+  }) { product { id tags } userErrors { field message } }
+  sd: productUpdate(product: {
+    id: "gid://shopify/Product/10320748839158",
+    tags: ["flavoured", "liqueurs", "new", "shots", "spirits", "whisky"]
+  }) { product { id tags } userErrors { field message } }
+}
+```
+
+## R-011 — Revert the Espolòn alt text
+
+```graphql
+mutation {
+  fileUpdate(files: [{ id: "gid://shopify/MediaImage/38980567630070",
+                       alt: "Espolón Tequila Reposado, 700mL" }])
+  { files { ... on MediaImage { id alt } } userErrors { field message } }
+}
+```
