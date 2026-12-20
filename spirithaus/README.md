@@ -33,6 +33,7 @@ retailer trading under NSW packaged liquor licence LIQP700301260.
 | [`tools/crawl.py`](tools/crawl.py) | The crawler, so the numbers can be re-derived |
 | [`tools/verify_policies.py`](tools/verify_policies.py) | Re-checks the 3 legal documents live; run after pasting |
 | `data/gsc/` | Google Search Console *Performance on Search* export supplied by the owner 2026-12-20, parsed to CSV: Chart (daily), Queries, Pages, Countries, Devices, Search appearance, Filters. Web search, 2026-09-24 to 2026-12-18. The measured basis for `baseline_metrics.md` and the four `gsc_*` columns in `keyword_map.csv` |
+| `data/barcode_gap_by_supplier.csv` | Fill-in worksheet: 255 offers across 225 products and 138 brands that emit no `gtin13`, so are ineligible for free Merchant listings. Grouped by brand (Shopify holds no supplier field) and sorted by Search Console impressions at stake. Carries cautions for multipacks and partially covered pages |
 
 ## Headline findings (2026-12-20)
 

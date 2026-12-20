@@ -334,3 +334,84 @@ Australian.
 - `https://spirithaus.com.au/` appears separately (75 impressions, position 9.6) and 301s
   correctly. GSC splitting host variants on a domain property is expected. The `http://` non-www
   route takes two hops, which is Shopify's own host handling and not reachable from here.
+
+
+## The barcode gap, measured and turned into a worksheet
+
+`data/barcode_gap_by_supplier.csv` — **255 rows, one per offer that needs a barcode**, covering
+**225 products across 138 brands**, sorted so the brands with the most Search Console
+impressions come first. Built 2026-12-20 by fetching all 376 live product pages and reading
+what Google actually sees, not what the admin says.
+
+### The numbers, reconciled
+
+| Measure | Value |
+|---|---|
+| Live ACTIVE product pages fetched | **376 of 376, all HTTP 200** |
+| Offer nodes in the markup | 408 |
+| Offers emitting `gtin13` | 158 |
+| **Offers emitting no `gtin13`** | **250 of 408** |
+| **Pages emitting no `gtin13` at all** | **221 of 376** |
+| Pages where some variants have one and some do not | 4 |
+| Rows in the worksheet | **255** = the 250 missing offers + 5 rows on the 4 partial pages |
+
+**A correction to this pack.** `technical_audit.md` reported "250 of 377" offers missing a GTIN.
+The count of 250 is right and holds today, but **377 was the product count, not the offer
+count** — the correct denominator is 408 offers. The page-level figure, which is what decides
+Merchant-listing eligibility per product, is **221 of 376**. The catalogue has also moved since
+that audit (one product drafted in R-012, four barcodes normalised in R-015), so the two
+readings are not a clean tie-out and today's supersedes.
+
+**Scan validated before use.** This project was previously caught out by a related-product
+carousel injecting another product's data into a page. Ten products known to have no barcode
+were checked individually and all ten correctly reported nothing; four known-good controls all
+reported their real codes. No carousel contamination.
+
+### Top brands by impressions at stake
+
+| Brand | Offers | Products | 90-day impressions |
+|---|---|---|---|
+| Maybe Sammy | 18 | 9 | **614** |
+| Chandon | 1 | 1 | 352 |
+| Brown Brothers | 3 | 3 | 294 |
+| Piper-Heidsieck | 1 | 1 | 231 |
+| The Absolut Company | 3 | 1 | 210 |
+| Curatif | 15 | 5 | 198 |
+| Bundaberg Distilling Company | 2 | 2 | 171 |
+| Woodford Reserve Distillery | 1 | 1 | 165 |
+| Karu Distillery | 14 | 14 | 156 |
+| Bellarine Distillery | 2 | 1 | 144 |
+
+3,562 impressions in 90 days sit on products with no GTIN. **67 of the 138 brands have at least
+one impression; 131 of the 255 offers have none at all**, so roughly half the list is
+housekeeping rather than recoverable traffic — worth doing, but not the part to start with.
+
+### Two things the grouping cannot do, said plainly
+
+1. **Shopify holds no supplier or distributor field.** The grouping is by `vendor`, which on
+   this store is the **brand or producer**, not who invoices it. Brands do cluster by
+   distributor agency in practice, but this project has no record of which agency carries what
+   and will not guess, so no distributor names appear anywhere in the file.
+2. **The fastest route is probably not the suppliers at all.** The barcode is printed on every
+   bottle on the shelf. Reading 225 labels in the shop almost certainly beats chasing 138
+   brands for price files — and it is the only method that confirms the code matches the stock
+   actually held, which is the same standard applied to the Tequila Blu identification.
+
+### Data-integrity cautions built into the file
+
+- **28 rows are multipacks** (4-packs, cartons, cases). Each needs its **own** barcode — usually
+  a separate EAN-13 on the outer, or an ITF-14 case code. **Reusing the single-unit GTIN across
+  pack sizes publishes conflicting offers for one GTIN** and is worse than leaving it blank.
+- **7 rows sit on the 4 partially covered pages** (`absolut-vodka`, `curatif-negroni`,
+  `curatif-pina-colada`, `maybe-sammy-lychee-martini`). A page-level scan cannot say which
+  variant holds the existing code, so every variant is listed with the codes already present,
+  and only the genuinely empty ones should be filled.
+- 220 rows are plain single bottles with no caution — the straightforward part of the job.
+
+### What finishing it is worth, honestly
+
+Merchant listings are measured in this dataset at **25.71% CTR from position 3.34** against
+**0.28% at 51.57** for product snippets. Entering barcodes makes the remaining 225 products
+*eligible* for that surface. It does not guarantee placement, and nothing here forecasts clicks
+or revenue from doing it. What can be said is that eligibility is currently the binding
+constraint, it costs nothing to remove, and it needs no access this project is waiting on.

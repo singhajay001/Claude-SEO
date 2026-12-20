@@ -66,7 +66,7 @@ Rich and, where checked against live data, **accurate**.
 2. **23 products list the 256×256 site icon as a product image** — 8 have *only* that
    (no genuine photograph; see `OWNER_DECISIONS.md` §2), 15 carry it as an extra gallery
    image behind a correct `featuredMedia` (§8).
-3. **250/377 offers carry no GTIN or MPN.** Recommended, not required. Not invented.
+3. **250 offers carry no GTIN or MPN.** Recommended, not required. Not invented. **Denominator corrected 2026-12-20:** this was written as "250/377", but 377 was the product count. The offer count is **408**, and the page-level figure is **221 of 376 pages emitting no `gtin13`**. Re-measured against all 376 live pages; see `STATUS.md` and the worksheet at `data/barcode_gap_by_supplier.csv`.
 
 ### Verified, not a defect
 
