@@ -1,12 +1,12 @@
 # STATUS — SPIRITHAUS Project ORGANIC 48
 
-**Last updated:** 2026-12-20, end of first working session.
+**Last updated:** 2026-12-20, after the owner supplied a replacement Returns & Refunds policy.
 
 ## Where this stands
 
-Discovery, audit, baseline and evidence pack are **complete**. One change is **live**. Three
-P0s are **escalated with ready-to-apply patches**. The remaining technical backlog is
-**diagnosed and blocked on one connector permission**.
+Discovery, audit, baseline and evidence pack are **complete**. **Two changes are live.** Two of
+the three P0s are **resolved**. The remaining work is blocked on **two connector permissions** —
+`write_legal_policies` for the policy records, and theme file access for everything else.
 
 ## Honest note on the 48-hour frame
 
@@ -37,18 +37,27 @@ stated plainly rather than dressed up.
 | Policy audit | **DONE** — 3 P0s found, patches written |
 | Performance baseline | **DONE, with caveats** — Lighthouse 5 templates; no field data available |
 | Contact page fix | **DEPLOYED + VERIFIED LIVE** |
+| Returns & refunds policy (owner-supplied) | **DEPLOYED + VERIFIED LIVE** at `/pages/returns` |
+| Same policy on `/policies/refund-policy` | **BLOCKED** — `shopPolicyUpdate` denied; owner must paste |
 
 ## Next actions, in order
 
-1. **Owner:** answer `OWNER_DECISIONS.md` §1–§3 (the three policy P0s). §2's leaked
-   `[NOTE TO MERCHANT: …]` needs no legal thought — delete it.
-2. **Owner:** reconnect the Shopify connector with theme permissions. This single step unblocks
+1. **Owner, 2 minutes:** paste `patches/refund_policy_PASTE_INTO_ADMIN.html` into
+   [Settings → Policies](https://admin.shopify.com/store/1312wd-hk/settings/legal), HTML view.
+   Until then `/policies/refund-policy` — the copy linked from **checkout** — still carries the
+   old contradictory text, so the two documents disagree.
+2. **Owner:** `OWNER_DECISIONS.md` §2 — the Terms of Service placeholders. The leaked
+   `[NOTE TO MERCHANT: …]` needs no legal thought; delete it.
+3. **Owner:** confirm the two deliberate reductions in the new policy (change-of-mind remedy is
+   now exchange or store credit rather than a refund; damage notification is now 48 hours rather
+   than 7 days). Both lawful, both noted in §1.
+4. **Owner:** reconnect the Shopify connector with theme permissions. This single step unblocks
    B-001 to B-005, which is the whole remaining technical backlog.
-3. **Owner:** restore the Google Search Console service-account key. Until then there is no
+5. **Owner:** restore the Google Search Console service-account key. Until then there is no
    organic baseline and no way to prioritise by demand rather than by structure.
-4. **Owner:** supply photographs for the 8 products listed in §4, or confirm they should be
+6. **Owner:** supply photographs for the 8 products listed in §4, or confirm they should be
    drafted until assets exist.
-5. **Then:** apply R-002 to R-005 and B-001 to B-005, re-crawl, re-run Lighthouse from an
+7. **Then:** apply R-003 to R-005 and B-001 to B-005, re-crawl, re-run Lighthouse from an
    unrestricted network, and re-measure.
 
 ## Resume instructions
@@ -61,5 +70,6 @@ python3 -I tools/crawl.py <(cut -d, -f1 data/url_inventory.csv | tail -n +2) fre
 
 Then diff `fresh_crawl.csv` against `data/raw_crawl_2026-12-20.csv` to see what moved.
 
-Last successful operation: `pageUpdate` on `gid://shopify/Page/133326209270`, verified live.
-No operation was left in an unknown state. No write is pending or partially applied.
+Last successful operation: `pageUpdate` on `gid://shopify/Page/133808652534` (`/pages/returns`),
+verified live. The one failed operation, `shopPolicyUpdate`, was **denied before execution** —
+nothing was written and no state is ambiguous. No write is pending or partially applied.

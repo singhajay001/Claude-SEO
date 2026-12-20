@@ -1,7 +1,6 @@
 # Rollback — 2026-12-20
 
-Only **one** production change exists. Reverting it is a single mutation and restores the exact
-prior state.
+Two production changes exist. Each reverts with a single mutation to an exactly captured prior state.
 
 ## R-001 — `/pages/contact`
 
@@ -25,6 +24,21 @@ curl -s https://www.spirithaus.com.au/pages/contact | grep -c 'LIQP700301260'
 # so compare rendered word count instead: 317 words before revert, ~10 after.
 ```
 
+## R-006 — `/pages/returns`
+
+```graphql
+mutation {
+  pageUpdate(id: "gid://shopify/Page/133808652534", page: { body: "<PREVIOUS BODY>" }) {
+    page { id handle }
+    userErrors { field message }
+  }
+}
+```
+
+Substitute `<PREVIOUS BODY>` with the `pages_returns_before.body` string from
+`data/policy_bodies_before_2026-12-20.json`, which holds it verbatim. `title`, `handle`,
+`isPublished` and `templateSuffix` were never sent and are unchanged.
+
 ## Nothing else needs rolling back
 
 | Resource class | Writes made |
@@ -33,8 +47,8 @@ curl -s https://www.spirithaus.com.au/pages/contact | grep -c 'LIQP700301260'
 | Variants | **0** |
 | Collections (41) | **0** |
 | Articles (32) | **0** |
-| Policies (3) | **0** |
-| Pages (29) | **1** (contact body) |
+| Policies (3) | **0** — `shopPolicyUpdate` denied for lack of `write_legal_policies`; nothing written |
+| Pages (29) | **2** (contact body, returns body) |
 | Theme files | **0** — access denied |
 | Redirects (4) | **0** |
 | robots.txt / sitemaps | **0** |
@@ -47,7 +61,7 @@ curl -s https://www.spirithaus.com.au/pages/contact | grep -c 'LIQP700301260'
 |---|---|
 | `data/raw_crawl_2026-12-20.csv` | Full crawl of 489 URLs: status, title, meta, H1, canonical, robots, JSON-LD types, word and link counts |
 | `data/url_inventory.csv` | Same, normalised, with page type and sitemap membership |
-| `data/policy_bodies_before_2026-12-20.json` | Verbatim pre-change `body` of the refund policy, for restoring if R-002 is ever applied |
+| `data/policy_bodies_before_2026-12-20.json` | Verbatim pre-change `body` of the refund policy **and** of `/pages/returns` |
 | `data/page_plan.csv` | Per-URL action, rationale, old value, new value, rollback key, status |
 
 The raw HTML of all 489 pages was captured during the crawl but is **not committed** — it is

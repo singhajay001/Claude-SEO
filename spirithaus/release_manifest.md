@@ -1,6 +1,6 @@
 # Release manifest — 2026-12-20
 
-## Deployed to production: 1 change
+## Deployed to production: 2 changes
 
 ### R-001 — `/pages/contact` body
 
@@ -38,12 +38,40 @@ unverified candidates exist, see `OWNER_DECISIONS.md` §8); any street address b
 suburb-level premises already in structured data; any click-and-collect or pickup claim; any
 response-time commitment beyond the owner's own existing wording.
 
+### R-006 — `/pages/returns` body — owner-supplied Returns & Refunds policy
+
+| | |
+|---|---|
+| **Resource** | `gid://shopify/Page/133808652534` (handle `returns`) |
+| **Field** | `body` only |
+| **Previous value** | The earlier authored policy (451 rendered words) — captured verbatim in `data/policy_bodies_before_2026-12-20.json` under `pages_returns_before` |
+| **New value** | Owner-supplied policy, 612 rendered words, 9 × `<h2>` |
+| **Fields NOT touched** | `title` ("Returns and refunds"), `handle`, `isPublished` (true), `templateSuffix` ("page") |
+| **userErrors** | none |
+| **Verified live** | 612 words, 1 × H1, 9 × H2; **zero** `[INSERT …]` placeholders, **zero** literal `**`/`##` Markdown, no 30-day claim, no EU cooling-off, no "with tags" |
+| **Rollback** | `pageUpdate` with the `pages_returns_before` body |
+
+**Source.** Supplied verbatim by the owner. Rendered as HTML; two changes made to the supplied
+text and both disclosed in `OWNER_DECISIONS.md` §1 — the named Delivery and Photo ID policies were
+hyperlinked, and the licence number was appended to the SPIRITHAUS PTY LTD line to match the rest
+of the site.
+
+### R-002 — `/policies/refund-policy` — **ATTEMPTED AND DENIED**
+
+```
+Access denied for shopPolicyUpdate field. Required access: `write_legal_policies` access scope.
+```
+
+**Nothing was written.** The policy still carries the old contradictory text, and it is the
+version linked from **checkout**. The identical replacement is in
+`patches/refund_policy_PASTE_INTO_ADMIN.html` for the owner to paste at
+[Settings → Policies](https://admin.shopify.com/store/1312wd-hk/settings/legal).
+
 ## Prepared but NOT deployed
 
 | ID | Target | Why held |
 |---|---|---|
-| R-002 | `/policies/refund-policy` — `patches/refund_policy.md` | Narrows a published consumer return window 30 d → 14 d. Legal. Owner sign-off. |
-| R-003 | `/policies/terms-of-service` — `patches/terms_of_service.md` | Unfilled placeholders, leaked merchant note, wrong jurisdiction. Legal. Owner sign-off. |
+| R-003 | `/policies/terms-of-service` — `patches/terms_of_service.md` | Same `write_legal_policies` denial. Must be pasted in admin. |
 | R-004 | 15 products — remove junk 256×256 gallery image | Multi-record destructive write on records the owner did not name. Needs a yes. |
 | R-005 | `/collections/specials` — unpublish while empty | Reversible but changes merchandising behaviour. Owner's call. |
 

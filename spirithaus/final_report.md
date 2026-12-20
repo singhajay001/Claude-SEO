@@ -35,8 +35,10 @@ the brief anticipated:
    photograph**, including Patrón Silver at $85.99. This makes them ineligible for product rich
    results and suppresses conversion. It cannot be fixed without real photography.
 
-**One change was deployed.** Everything else is either escalated as a legal decision, proposed
-pending a yes, or blocked on a single connector permission.
+**Two changes were deployed.** The owner then supplied a replacement Returns & Refunds policy,
+which resolves P0s #1 and #3 outright; it is live at `/pages/returns`. What remains is blocked on
+**two** connector permissions — `write_legal_policies` for the policy records, theme access for
+everything else — or awaiting a decision.
 
 ---
 
@@ -48,11 +50,11 @@ pending a yes, or blocked on a single connector permission.
 | → HTTP 200 | **486** |
 | → HTTP 404 | **3** (unconfigured Shopify policy slots — correct, not broken) |
 | URLs with an individual row in `page_plan.csv` | **489 / 489 (100%)** |
-| **Changed and deployed** | **1** |
-| **Verified, no change needed** | **461** |
+| **Changed and deployed** | **2** |
+| **Verified, no change needed** | **459** |
 | **Proposed, awaiting a yes** | **15** (junk gallery image on 15 products) |
-| **Blocked — owner decision** | **10** |
-| **Blocked — access not granted** | **2** |
+| **Blocked — owner decision** | **9** |
+| **Blocked — access not granted** | **4** |
 | Priority: P0 / P1 / P2 | **1 / 11 / 477** (URL-level; 3 distinct P0 *defects* sit on 1 URL pair) |
 
 ### Catalog — fully reconciled, no discrepancy
@@ -74,7 +76,33 @@ display figure, not a catalog count. Collections 41 = 41 = 41. Pages 29 = 29. Ar
 
 ## 3. What was deployed
 
-**`/pages/contact`** — `gid://shopify/Page/133326209270`, field `body` only.
+### `/pages/returns` — owner-supplied Returns & Refunds policy
+
+`gid://shopify/Page/133808652534`, field `body` only. The earlier authored policy (451 words) →
+the owner's replacement (612 words, 9 × H2). Verified live with **zero** `[INSERT …]`
+placeholders, **zero** literal Markdown artefacts, no 30-day claim, no EU cooling-off clause and
+no "with tags" language.
+
+Two changes were made when rendering the supplied text, both disclosed in `OWNER_DECISIONS.md` §1:
+the Delivery and Photo ID policies it names were hyperlinked, and the licence number was appended
+to the `SPIRITHAUS PTY LTD` line to match every other page.
+
+Two deliberate **reductions** in the new policy are flagged for confirmation, not changed:
+change-of-mind remedy moves from a **refund** to **exchange or store credit**, and the damage
+notification window moves from **7 days** to **preferably 48 hours**. Both are lawful and the text
+expressly preserves statutory rights.
+
+Nothing was lost: the **$9.95 redelivery fee** and the "refund the goods, retain the delivery fee"
+term, previously on this page, are already stated in full on `/pages/photo-id-on-delivery`.
+
+**`/policies/refund-policy` was NOT updated.** `shopPolicyUpdate` returned
+*"Access denied … Required access: `write_legal_policies` access scope."* Nothing was written. That
+record is the copy linked from **checkout**, so until the owner pastes
+`patches/refund_policy_PASTE_INTO_ADMIN.html` into
+[Settings → Policies](https://admin.shopify.com/store/1312wd-hk/settings/legal), the two documents
+still disagree.
+
+### `/pages/contact` — `gid://shopify/Page/133326209270`, field `body` only.
 Empty string → 317 rendered words, 5 × H2, 5 internal links. Verified live by fresh fetch.
 No other field touched. Rollback is one mutation restoring `body:""`.
 
@@ -91,7 +119,8 @@ Full detail: `release_manifest.md`.
 
 | Finding | Evidence | Why not changed |
 |---|---|---|
-| 3 × P0 in legal policies | 6 unfilled placeholders, 1 leaked merchant note, 16 literal Markdown artefacts, 30-vs-14-day contradiction | Changing consumer-facing legal terms is the owner's call. Ready-to-apply patches in `patches/`. |
+| `/policies/terms-of-service`: leaked `[NOTE TO MERCHANT]`, 5 × `[INSERT …]`, 4 × `[LINK]`, U.S. IP law, VAT number | regex sweep of the live page | `shopPolicyUpdate` **denied** — `write_legal_policies` scope not granted. Must be pasted in admin. |
+| `/policies/refund-policy` still contradictory | same denial | Owner-supplied replacement is ready to paste; the page copy is already live |
 | 8 products with no photograph | JSON-LD `image` array contains only `icon-256-256-*.png`; Admin media confirms no other asset | Fabricating product photography is prohibited |
 | Homepage LCP 3.9 s, perf 78 | Lighthouse mobile, worst of 5 templates by 0.8 s | Theme access denied |
 | Colour contrast **1.01:1** | axe via Lighthouse: `#111110` on `#131312`, footer newsletter label + a button span | Theme CSS — access denied |
@@ -188,6 +217,9 @@ Correlation with a release date is not causation.
 
 The site was in much better shape than the brief assumed, so the valuable work turned out to be
 **finding the three live legal-document defects nobody had noticed** — a leaked
-`[NOTE TO MERCHANT]`, six unfilled placeholders and a refund policy that contradicts itself —
-**filling an empty contact page**, and **proving with per-URL evidence that the other 461 pages
-should be left alone.**
+`[NOTE TO MERCHANT]`, six unfilled placeholders and a refund policy that contradicted itself —
+**filling an empty contact page**, **deploying the owner's replacement returns policy**, and
+**proving with per-URL evidence that the other 459 pages should be left alone.**
+
+One two-minute manual paste still stands between the store and a consistent returns policy at
+checkout.

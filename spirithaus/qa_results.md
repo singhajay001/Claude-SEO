@@ -8,7 +8,7 @@ is marked PASS without a check that was actually run.
 | # | Control | Verdict | Evidence |
 |---|---|---|---|
 | 1 | URL inventory coverage | **PASS** | 489 URLs requested, 486 × 200, 3 × 404 (unconfigured policy slots). All 489 have a row in `data/page_plan.csv` with an owner, action and status. |
-| 2 | P0 resolved | **BLOCKED** | 3 P0s found, all in legal policy documents, all escalated with ready-to-apply patches. None applied — each changes consumer-facing legal text. |
+| 2 | P0 resolved | **2 of 3 RESOLVED, 1 BLOCKED** | 3 P0s found, all in legal policy documents. The owner supplied a replacement returns policy, deployed and verified live at `/pages/returns`, resolving #1 and #3. #2, and the checkout-linked copy of #1, are **BLOCKED**: `shopPolicyUpdate` denied for lack of `write_legal_policies`. Paste-ready markup provided. |
 | 3 | Metadata | **PASS** | 486 indexable URLs assessed. 0 missing titles, 0 duplicate titles, 0 pages without H1, 0 with multiple H1. 5 missing metas (3 are 404s, `/collections/all` is theme-only, `/search` is non-indexable). **0 newly introduced.** |
 | 4 | Canonical and index controls | **PASS** | 0 missing canonicals. 1 non-self canonical (`/collections/frontpage` → `/`, correct). 0 erroneous `noindex`, 0 `X-Robots-Tag`. **0 newly introduced.** |
 | 5 | Broken links | **PASS** | 0 broken internal links found pre-existing; **0 introduced.** The one page edited adds 5 internal links, all verified 200. |
@@ -17,7 +17,7 @@ is marked PASS without a check that was actually run.
 | 8 | Delivery / legal claims | **PASS for changes made; BLOCKED for pre-existing** | The one content change cites only owner-published facts (email, ABN, ACN, licence, NSW-only, 2pm dispatch). No phone, address or pickup claim added. Pre-existing policy contradictions escalated, not altered. Age controls untouched. |
 | 9 | Performance | **PASS — no regression** | Lighthouse mobile after the change: delivery 95, collection 96, product 92, article 96, homepage 78. The edited page (`/pages/contact`) is not in the set — see note below. CLS 0 on all five. **No regression introduced**; the only change was page body content with no new scripts, images or fonts. |
 | 10 | Accessibility / UX | **PASS for changes made; 2 pre-existing FAILs** | Edited page: 1 H1, 5 H2, correct order, all links descriptive. Pre-existing: colour contrast 1.01:1 (footer newsletter + a button span) and invalid heading order on collection cards — both theme-only, **BLOCKED**. |
-| 11 | Deployment | **PASS** | 1 change deployed to production, verified live by fresh fetch. Rollback recorded and tested-by-construction (restore `body:""`). |
+| 11 | Deployment | **PASS** | 2 changes deployed to production, each verified live by fresh fetch. Rollback recorded for both from verbatim captured prior bodies. One further write was **attempted and denied before execution** (`shopPolicyUpdate`) — nothing written, no ambiguous state. |
 | 12 | Reporting | **PARTIAL** | Technical baseline captured in full. **Organic search baseline NOT AVAILABLE** — GSC, Bing, GA4 and CrUX all inaccessible. No invented figure substituted. |
 
 ## Tests actually run
@@ -32,7 +32,9 @@ is marked PASS without a check that was actually run.
 | Policy placeholder sweep | regex for `[INSERT…]`, `[LINK]`, `[NOTE TO MERCHANT…]`, literal `**`/`##` | 6 unfilled placeholders + 1 leaked merchant note + 16 literal Markdown artefacts |
 | Contact detail sweep | regex for phone / email / ABN / licence across all 486 pages | email, ABN, licence present; **no phone anywhere** |
 | Lighthouse | v13.9.1, mobile emulation, 5 templates | see `baseline_metrics.md` |
-| Live verification of the deployed change | fresh `curl` + text extraction | 317 words, licence + ABN + email present, 1 H1, 5 H2 |
+| Live verification, `/pages/contact` | fresh `curl` + text extraction | 317 words, licence + ABN + email present, 1 H1, 5 H2 |
+| Live verification, `/pages/returns` | fresh `curl` + 11 assertions | 612 words, 1 H1, 9 H2; **all 11 pass** — 14 calendar days, five business days, store-credit-not-a-substitute and ACL clauses present; no `[INSERT`, no literal `**` or `##`, no EU cooling-off, no 30-day claim, no "with tags" |
+| Redelivery-term coverage before deferring it | grep for `$9.95` and "redelivery" across all 486 pages | Fully documented on `/pages/photo-id-on-delivery`, retained-delivery-fee term included — nothing lost |
 
 ## Known limits of this QA
 

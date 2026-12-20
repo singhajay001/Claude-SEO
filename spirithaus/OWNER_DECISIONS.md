@@ -2,44 +2,70 @@
 
 Ordered by severity. Each states the evidence, the options, and the exact change that would be applied.
 
+> **Updated 2026-12-20, later the same day.** The owner supplied a replacement Returns & Refunds
+> policy. It is **live at `/pages/returns`**. §1 and §3 below are therefore **RESOLVED**, and §2
+> is **PARTLY RESOLVED** — one paste into Shopify admin is still required. See §1.
+
 ---
 
-## 1. **P0 — `/policies/refund-policy` holds two contradictory policies**
+## 1. ~~P0 — contradictory refund policy~~ — **RESOLVED, one manual step outstanding**
 
-**Evidence.** The live policy document contains the unmodified Shopify default returns
-template *stacked above* the authored SPIRITHAUS policy. The authored policy alone is
-published, cleanly and without contradiction, at `/pages/returns` (451 words). 8-gram
-Jaccard similarity between the two documents is **0.501** — i.e. the authored text is
-duplicated inside the policy field, under the boilerplate.
+**What the owner supplied.** A new Returns & Refunds policy, drafted around Australian Consumer
+Law, which resolves every defect found:
 
-**The contradictions, verbatim:**
-
-| Boilerplate block (Shopify default) | Authored SPIRITHAUS block |
+| Defect | Resolved how |
 |---|---|
-| "We have a **30-day** return policy" | "change-of-mind return within **14 days**" |
-| "we'll send you a **return shipping label**" | "Return freight on a change of mind is **yours**" |
-| "refunded … within **10 business days**" / "more than **15 business days**" | "within **5 business days** of us agreeing to one" |
-| "unworn or unused, **with tags**" | (clothing language; this is a bottle shop) |
-| "**European Union** 14 day cooling off period" | (SPIRITHAUS delivers **NSW only**, no interstate let alone EU) |
-| "Returns will need to be sent to: **`[INSERT RETURN ADDRESS]`**" | "Email us first" — no address needed |
-| "we cannot accept returns on **sale items** or gift cards" | (a blanket sale-item exclusion sits awkwardly beside Australian Consumer Law) |
+| 30-day vs 14-day contradiction | Single window: **14 calendar days** from delivery |
+| `[INSERT RETURN ADDRESS]` live | **No address published at all** — "contact us for the correct return address … before sending a product back". The correct fix, not a filled-in placeholder. |
+| EU 14-day cooling-off on a NSW-only retailer | Removed |
+| "unworn or unused, with tags" | Removed |
+| Store-paid label vs customer-paid freight | Single statement: customer pays change-of-mind freight; SPIRITHAUS pays where ACL requires |
+| 10/15 vs 5 business days | Single statement: **five business days** from approval |
+| Raw Markdown rendering (§3) | Rendered as proper HTML — 9 sections, working links |
 
-**Why this was not fixed autonomously.** Removing the boilerplate narrows a published
-consumer-facing return window from 30 days to 14. That is a material change to legal terms,
-which the brief reserves for the owner — even though the evidence strongly indicates the
-boilerplate is leftover default text the owner never wrote.
+**Deployed.** `/pages/returns` — live and verified: 612 words, 1 × H1, 9 × H2, zero placeholders,
+zero literal Markdown, zero contradictions.
 
-**Recommended:** confirm 14 days is the operative change-of-mind window, then apply
-`patches/refund_policy.md` — which deletes *only* the default template block and leaves the
-authored policy, including its explicit preservation of Australian Consumer Law rights,
-untouched. This removes the unfilled placeholder without anyone guessing an address.
+**STILL OUTSTANDING — the owner must paste it once.** `/policies/refund-policy` is a Shopify
+*policy* record, not a page. `shopPolicyUpdate` was attempted and **denied**:
 
-**Do not** simply fill in `[INSERT RETURN ADDRESS]`: the authored policy routes returns
-through email approval first, which is the safer process and needs no published address.
+> `Access denied for shopPolicyUpdate field. Required access: write_legal_policies access scope.`
+
+Nothing was written to the policy, so **`/policies/refund-policy` still carries the old
+contradictory text** and is the version linked from **checkout** and the footer policy strip.
+
+**Do this:** open [Settings → Policies](https://admin.shopify.com/store/1312wd-hk/settings/legal),
+switch the Refund policy editor to HTML view (`<>`), and paste
+`patches/refund_policy_PASTE_INTO_ADMIN.html` — everything after the comment block. Until that
+is done the two documents disagree, which is the original problem in a different place.
+
+### Two deliberate departures from the old published policy — confirm these are intended
+
+Both are lawful and the new text expressly preserves statutory rights, but both **reduce** what
+was previously published, so they should not pass unnoticed:
+
+1. **Change-of-mind remedy.** Previously a **refund**; now **exchange or store credit**.
+2. **Damage notification window.** Previously **7 days**; now **preferably within 48 hours**.
+   (Correctly framed as a recommendation that "does not limit your statutory consumer rights".)
+
+### Two small additions made when rendering it
+
+1. The text names the Delivery and Photo ID on Delivery policies, so those names were
+   **hyperlinked** to `/pages/delivery` and `/pages/photo-id-on-delivery`.
+2. `SPIRITHAUS PTY LTD` was extended to `SPIRITHAUS PTY LTD, NSW packaged liquor licence
+   LIQP700301260.` — matching the previous version of this page and every other page on the
+   site. **Say the word and it reverts to your text exactly.**
+
+### Nothing was lost
+
+The old page carried the **$9.95 redelivery fee** and the "refund the goods, retain the delivery
+fee" term. The new policy defers these to the Delivery and Photo ID policies — and
+`/pages/photo-id-on-delivery` already states both in full, verified. No published term disappeared.
 
 ---
 
 ## 2. **P0 — `/policies/terms-of-service` is publishing unfilled placeholders and an internal note**
+
 
 **Not in the original brief. This is the more serious of the two policy defects.**
 
@@ -63,17 +89,19 @@ Delete the `[NOTE TO MERCHANT: …]` bracket at the very least — that is an ed
 a term, and needs no legal thought. The rest is in `patches/terms_of_service.md`, including
 which placeholders can be filled from already-published facts and which need a decision.
 
+**The same access problem applies here.** `shopPolicyUpdate` is denied, so this cannot be fixed
+from here either. It must be pasted in
+[Settings → Policies](https://admin.shopify.com/store/1312wd-hk/settings/legal).
+Guidance in `patches/terms_of_service.md`.
+
 ---
 
-## 3. **P0 — the refund policy's authored text was pasted as raw Markdown**
+## 3. ~~P0 — refund policy pasted as raw Markdown~~ — **RESOLVED**
 
-Independent of §1 and fixable without touching a single term. The authored block renders
-literally on the live page: **9** visible `**bold**` marker pairs, **7** `##` lines rendering as
-body text instead of headings, and `[Photo ID on delivery](/pages/photo-id-on-delivery)`
-rendering as literal text — **a broken, unclickable link** on the one page where a customer
-most needs it. `/pages/returns` carries the same policy correctly formatted, so this is a paste
-error in the policy field only. `patches/refund_policy.md` Option B fixes only this and changes
-no term.
+Fixed by the owner-supplied replacement, rendered as proper HTML. Live at `/pages/returns`:
+verified zero literal `**` markers, zero literal `##` headings, and the previously broken
+Photo ID link now works. **The same fix reaches `/policies/refund-policy` only once §1's paste
+step is done.**
 
 ---
 
