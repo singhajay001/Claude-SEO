@@ -32,6 +32,7 @@ retailer trading under NSW packaged liquor licence LIQP700301260.
 | [`data/`](data/) | 489-URL inventory, page plan, keyword map, product manifest, claim sources, raw crawl |
 | [`tools/crawl.py`](tools/crawl.py) | The crawler, so the numbers can be re-derived |
 | [`tools/verify_policies.py`](tools/verify_policies.py) | Re-checks the 3 legal documents live; run after pasting |
+| `data/gsc/` | Google Search Console *Performance on Search* export supplied by the owner 2026-12-20, parsed to CSV: Chart (daily), Queries, Pages, Countries, Devices, Search appearance, Filters. Web search, 2026-09-24 to 2026-12-18. The measured basis for `baseline_metrics.md` and the four `gsc_*` columns in `keyword_map.csv` |
 
 ## Headline findings (2026-12-20)
 

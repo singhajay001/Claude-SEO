@@ -120,6 +120,8 @@ Every one re-fetched from the live site after the change.
 | R-011 | `espolon-tequila-reposado` media alt realigned to the corrected brand spelling | `userErrors: []`, alt field only |
 | R-012 | Chivas Regal 12 duplicate resolved: one product, one price, one URL | 301 single hop to `/products/chivas-regal-12`; survivor 200, 1 H1, self-canonical, **one offer $59.99 InStock**, `gtin13` restored; duplicate DRAFT not deleted; retired URL out of sitemap; all internal links repointed. **No price written** |
 | R-013 | Incorrect `duplicate-do-not-publish` tag removed from the two 1L products (owner decision #18b); Jack Daniel's 1L also added to Bourbon & Tennessee for consistency with its own 700ml sibling | Dependency check first: no collection rule (41/41 read), Flow not installed, `autoPublish` false on all 3 channels, sync app holds zero scopes. Both ACTIVE and purchasable after the write; prices, SKUs, barcodes, cost, variants, inventory and publication status unchanged. Bourbon collection 14→15 |
+| R-014 | Five dead product URLs that were still earning Google impressions, 301'd to the same product's current handle | All five verified 301 in **one hop**, final 200. Targets confirmed ACTIVE and 200 beforehand. No product record, price, stock or content touched |
+| R-015 | Four 12-digit UPC-A barcodes padded to EAN-13, restoring `gtin13` and Merchant-listing eligibility | Complete scan of **all 470 variants**; exactly four affected. All four now emit `gtin13` live; price, SKU, variant and inventory unchanged. Representation only — **GTIN identical** |
 
 ## 2. Implemented but awaiting verification
 
@@ -165,7 +167,7 @@ needs a decision first except the phone number (decision #10).
 
 ## 5. Outstanding — owner input required
 
-22 decisions in `OWNER_DECISIONS.md`. The ones that actually block work:
+25 decisions in `OWNER_DECISIONS.md`. The ones that actually block work:
 
 - **#14 `tequila-blu` identity** — blocks that product page entirely
 - **#16 photograph route** for the 8 products — rights evidenced **0 of 8**; self-shooting
@@ -272,3 +274,63 @@ they are recorded rather than changed.
   `bourbon`.
 - `pure-blonde-low-carb-lager-24-pack` — ACTIVE, published, and in **zero** collections.
   There is no beer collection among the 41, so it is reachable only by search and sitemap.
+
+
+## Search Console data arrived — measurement is no longer NOT AVAILABLE
+
+The owner supplied a *Performance on Search* export on 2026-12-20: **web search, 2026-09-24 to
+2026-12-18**. Parsed sheets are committed under `data/gsc/`; the numbers are folded into
+`baseline_metrics.md`, and `keyword_map.csv` gained four measured columns
+(`gsc_clicks_90d`, `gsc_impressions_90d`, `gsc_ctr_90d`, `gsc_avg_position_90d`) with
+`current_position` populated for the **251 of 489 inventoried URLs** that appear in the export.
+
+**What it does and does not supersede.** Clicks, impressions, CTR and average position are now
+measured, not inferred. **Search volume and keyword difficulty remain NOT AVAILABLE** — GSC
+reports impressions, which are not volume, and nothing here converts one into the other. The
+Queries sheet is capped at 1,000 rows covering 23 of 81 clicks, so **72% of clicks sit in
+queries Google does not disclose**; no statement about "which queries drive clicks" can be
+complete. Ahrefs, OpenRush and CrUX are all still unavailable, and the GSC *API* is still
+unavailable too — this was a manual export, so index coverage, URL inspection and sitemap
+status are not in it.
+
+Totals: **81 clicks, 15,573 impressions, 0.52% CTR, average position ~37**, 86.8% of it
+Australian.
+
+### Ranked opportunities the data actually supports
+
+1. **The GTIN gap is now evidenced, not argued.** Merchant listings: **25.71% CTR at position
+   3.34**. Product snippets: **0.28% at position 51.57**. A 92× gap per impression — but
+   Merchant listings got only 35 impressions in 90 days, because free Merchant listings need a
+   GTIN and **250 of 377 product pages emit none**. R-015 fixed the four products whose barcode
+   was merely in the wrong format. The remaining ~246 need barcodes entered. **Costs nothing,
+   needs no access, and is now the best-evidenced item in the pack.**
+2. **Desktop ranks 21 positions worse than mobile.** Mobile averages **26.79**, desktop
+   **47.45** — on 37% *more* desktop impressions. Mobile takes 72% of clicks. Worth
+   understanding before any further performance work, and it cuts against the assumption that
+   mobile is where the problem is.
+3. **Non-alcoholic is the biggest single demand gap** — `/collections/low-no` is the
+   highest-impression page on the site (1,000) with **zero clicks** at position 57.5, behind a
+   four-product range. Range decision, not a copy decision. See decision #24.
+4. **Delivery intent is real but must stay honest.** `alcohol delivery sydney` 161 impressions
+   at 41.6, `same day alcohol delivery sydney` 151 at 36.3, `spirit delivery near me` 84 at
+   28.2, `spirit delivery near annandale` 66 at 22.3. `/pages/delivery` draws 882 impressions
+   for 3 clicks at position 30.1. **The store offers same-day *dispatch*, not same-day
+   delivery**, so the second of those queries cannot be answered with a matching claim — the
+   page already says "order before 2pm for same day dispatch" and that wording must stay.
+5. **Brand: the store does not rank first for its own name.** `spirithaus` sits at **position
+   8.6** (37 impressions, 6 clicks, 16.2% CTR). Worth knowing why before spending anywhere else.
+6. **Striking distance, honestly scoped.** Only six queries sit at position 8–20 with 20+
+   impressions. Three of them are the **Yellow Tail Sophie Monk prosecco rosé** cluster (83
+   impressions combined, positions 12.6–15.5) — and **the store does not stock that product**;
+   it ranks with a different Yellow Tail bottle. That is a stocking question, not an
+   optimisation one, and no page should imply the product is available. The other two are
+   `cheap wine` (43 impressions, 10.9) and `chandon price` (35 impressions, 10.8).
+
+### Checked and cleared — not defects
+
+- `/pages/photo-id-on-delivery` ranks **7.6** on 562 impressions for 1 click. Title, meta
+  description and H1 are all specific and correct; it is an informational page meeting
+  informational queries. No defect found, nothing changed.
+- `https://spirithaus.com.au/` appears separately (75 impressions, position 9.6) and 301s
+  correctly. GSC splitting host variants on a domain property is expected. The `http://` non-www
+  route takes two hops, which is Shopify's own host handling and not reachable from here.

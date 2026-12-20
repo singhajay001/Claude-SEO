@@ -478,3 +478,75 @@ a keen price. Two sit below cost, which is worth a look whatever the reason.
 
 A full margin pass across every variant is a contained piece of work if wanted. It needs no
 new access and spends nothing.
+
+---
+
+## 23. Two DRAFT products are still earning Google impressions
+
+**Status: open. Nothing changed — this is a stock decision, not a technical one.**
+
+Found by reconciling the Search Console export against the live catalogue.
+
+| URL | 90-day impressions | Position | State |
+|---|---|---|---|
+| `/products/the-dubliner-irish-whiskey-liqueur` | 39 | 22.1 | DRAFT, returns **404** |
+| `/products/somersby-apple-sparkling-cider-10pk` | 20 | 40.6 | DRAFT, already 301s to `/collections/all` |
+
+The five *renamed* dead URLs found in the same reconciliation were redirected without asking
+(R-014) because the same product still exists under a new handle — that is a pure technical
+repair. These two are different: the products are deliberately unpublished, so the 404 is
+correct behaviour, and redirecting them would be a merchandising choice.
+
+**The question:** are these coming back into stock? If yes, republish and the impressions become
+useful. If no, say so and they get a 301 to the nearest live equivalent — Irish whiskey liqueur
+to `/collections/liqueurs-aperitifs`, cider to the nearest sensible collection, noting there is
+no cider collection at present. Leaving them as 404s is also a valid answer; Google will drop
+them in time.
+
+---
+
+## 24. Non-alcoholic: the largest measured demand gap on the site
+
+**Status: open. Needs a buying decision before any SEO work is worth doing.**
+
+`/collections/low-no` is the **single highest-impression page on the whole site** — 1,000
+impressions in 90 days — and it returned **zero clicks** at average position 57.5. The query
+cluster behind it is consistent and sizeable in this dataset:
+
+| Query | Impressions | Position |
+|---|---|---|
+| `non alcoholic spirits` | 164 | 59.2 |
+| `non alcoholic drinks` | 104 | 57.2 |
+| `non alcoholic` | 71 | 61.5 |
+| `alcohol free drinks` | 55 | 58.9 |
+
+The collection holds **four products**, all from one supplier (three Naked Life cans and one
+Tommy's margarita mix). The page itself is not the problem — title, meta description, H1 and
+six H2 sections are all specific and correct. It ranks at 57 because there is very little behind
+it, against competitors carrying dozens of non-alcoholic spirits.
+
+**This is a range decision, not a copy decision.** No amount of on-page work moves a four-product
+collection into the top 20 for `non alcoholic spirits`. If the category is wanted, it needs
+stock — non-alcoholic gin and aperitif substitutes are the obvious entry points. If it is not
+wanted, the honest move is to stop expecting that page to rank and leave it as a service page for
+customers already on the site.
+
+**No claim is made here about search volume.** These are Search Console impressions for this
+property, not market volume, and the two are not interchangeable.
+
+---
+
+## 25. `st-agnes-vs-brandy-150ml` carries an 8-digit barcode
+
+**Status: open. Deliberately not changed.**
+
+The barcode on file is `93694117` — eight digits. GTIN-8 is a legitimate GTIN, so this may be
+entirely correct, in which case the standard 13-digit representation is `0000093694117`. But it
+could equally be an internal or truncated code, and padding the wrong thing would publish a
+GTIN that identifies nothing.
+
+The four genuine 12-digit UPC-A barcodes were padded in R-015 because UPC-A to EAN-13 is an
+unambiguous, lossless, standard conversion. This one is not unambiguous, so it was left alone.
+
+**The question:** does the physical bottle carry an 8-digit EAN-8? One look at the label settles
+it. If yes, it can be padded the same way and the product becomes Merchant-listing eligible.

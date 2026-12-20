@@ -1,10 +1,72 @@
 # Baseline metrics — 2026-12-20
 
-## Search performance: **NOT AVAILABLE**
+## Search performance: **MEASURED** — Google Search Console, supplied by the owner 2026-12-20
+
+The owner exported *Performance on Search* from Search Console and supplied it as
+`spirithaus.com.au-Performance-on-Search-2026-12-20.xlsx`. Parsed sheets are committed under
+`data/gsc/`. **Filters as exported: search type Web (text-based), date range Last 3 months —
+2026-09-24 to 2026-12-18.** This supersedes the "no search data source reachable" position
+for *measured* clicks, impressions, CTR and average position.
+
+**It does not supersede it for search volume or keyword difficulty.** GSC reports impressions,
+which are not search volume. Nothing in this pack converts one into the other, and no volume
+or difficulty figure appears anywhere.
+
+### Totals, 90 days
+
+| Metric | Value |
+|---|---|
+| Clicks | **81** |
+| Impressions | **15,573** |
+| CTR | **0.52%** |
+| Average position | ~37 |
+
+### By device — the clearest split in the dataset
+
+| Device | Clicks | Impressions | CTR | Avg position |
+|---|---|---|---|---|
+| Mobile | **58** | 6,487 | 0.89% | **26.79** |
+| Desktop | 21 | 8,899 | 0.24% | **47.45** |
+| Tablet | 2 | 187 | 1.07% | 43.46 |
+
+Desktop draws **37% more impressions than mobile yet ranks 21 positions worse** and converts
+a quarter as well. Mobile takes 72% of all clicks.
+
+### By search appearance — the single most decision-relevant row in the export
+
+| Appearance | Clicks | Impressions | CTR | Avg position |
+|---|---|---|---|---|
+| **Merchant listings** | 9 | **35** | **25.71%** | **3.34** |
+| Product snippets | 24 | 8,456 | 0.28% | 51.57 |
+
+Merchant listings convert at **92× the rate of product snippets** and sit at position 3.3 —
+but on only **35 impressions in 90 days**. Free Merchant listings require GTIN (or MPN) on the
+offer. This project already established that **250 of 377 product pages emit no `gtin13`**,
+because no barcode has been entered — not because the markup is wrong. The export is the first
+*measured* evidence that the barcode gap is the binding constraint on the store's
+highest-converting surface in Google.
+
+### Countries
+
+Australia takes 13,512 of 15,573 impressions (86.8%) and 68 of 81 clicks. No other market is
+material: United States 402 impressions, New Zealand 165, United Kingdom 131.
+
+### Coverage limits of this export, stated plainly
+
+- The Queries sheet is capped at **1,000 rows** and accounts for 8,681 of 15,573 impressions
+  and 23 of 81 clicks. **72% of clicks sit in queries Google does not disclose**, so no
+  statement here about "which queries drive clicks" can be complete.
+- Pages sheet: 260 URLs. Sums to 16,069 impressions against the chart's 15,573 — normal GSC
+  aggregation difference across dimensions, not an error.
+- One quarter of data from one property. No year-on-year comparison is possible and none is
+  claimed.
+
+## Field Core Web Vitals (CrUX): **NOT AVAILABLE**
+
 
 | Source | State |
 |---|---|
-| Google Search Console | **NOT AVAILABLE** — `Service account key file no longer exists at /root/.config/search-console-mcp/service-account.json` |
+| Google Search Console | **API still NOT AVAILABLE** — `Service account key file no longer exists at /root/.config/search-console-mcp/service-account.json`. The data above came from the owner's own manual export, not from the API. Restoring the service-account key would allow URL inspection, index coverage and sitemap status, none of which the export contains |
 | Bing Webmaster Tools | **NOT AVAILABLE** — no account configured |
 | Ahrefs | **NOT AVAILABLE for this domain** — connected, but `subscription: "Free, billed monthly"`, `units_limit_workspace: 0`. Only `public-domain-rating-free` is callable; no keyword, volume, ranking or backlink endpoint. |
 | OpenRush | **NOT AVAILABLE** — `inspect_domain`, `discover_competitors` and `inspect_backlinks` each returned **HTTP 402 Insufficient credits**. Tools are present and need no connection; they need credits, which is a spend, so none was bought. |

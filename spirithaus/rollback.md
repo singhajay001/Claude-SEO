@@ -217,3 +217,45 @@ mutation { tagsRemove(id: "gid://shopify/Product/10320668459254", tags: ["bourbo
 
 Smart-collection membership reindexes asynchronously — allow about two minutes before
 re-reading the collection, as observed when the tag was added.
+
+---
+
+## R-014 — Remove the five dead-URL redirects
+
+Nothing else was changed, so deleting the redirects restores the prior state exactly (the five
+URLs return to **404**).
+
+```graphql
+mutation {
+  a: urlRedirectDelete(id: "gid://shopify/UrlRedirect/625917395190") { deletedUrlRedirectId userErrors { field message } }
+  b: urlRedirectDelete(id: "gid://shopify/UrlRedirect/625917427958") { deletedUrlRedirectId userErrors { field message } }
+  c: urlRedirectDelete(id: "gid://shopify/UrlRedirect/625917460726") { deletedUrlRedirectId userErrors { field message } }
+  d: urlRedirectDelete(id: "gid://shopify/UrlRedirect/625917493494") { deletedUrlRedirectId userErrors { field message } }
+  e: urlRedirectDelete(id: "gid://shopify/UrlRedirect/625917526262") { deletedUrlRedirectId userErrors { field message } }
+}
+```
+
+Or in admin → Content → URL Redirects.
+
+---
+
+## R-015 — Revert the four barcodes to 12-digit UPC-A
+
+Reverting drops `gtin13` from these four product pages again, which is what the revert means.
+
+```graphql
+mutation {
+  a: productVariantsBulkUpdate(productId: "gid://shopify/Product/9512978612470",
+      variants: [{ id: "gid://shopify/ProductVariant/51572064092406", barcodes: [{ value: "721733000739" }] }]) {
+    productVariants { id barcodes(first: 2) { nodes { value } } } userErrors { field message } }
+  b: productVariantsBulkUpdate(productId: "gid://shopify/Product/9512978940150",
+      variants: [{ id: "gid://shopify/ProductVariant/51572064911606", barcodes: [{ value: "721733000715" }] }]) {
+    productVariants { id barcodes(first: 2) { nodes { value } } } userErrors { field message } }
+  c: productVariantsBulkUpdate(productId: "gid://shopify/Product/9516364693750",
+      variants: [{ id: "gid://shopify/ProductVariant/51585274839286", barcodes: [{ value: "080686934035" }] }]) {
+    productVariants { id barcodes(first: 2) { nodes { value } } } userErrors { field message } }
+  d: productVariantsBulkUpdate(productId: "gid://shopify/Product/9516453363958",
+      variants: [{ id: "gid://shopify/ProductVariant/51585712423158", barcodes: [{ value: "088110158606" }] }]) {
+    productVariants { id barcodes(first: 2) { nodes { value } } } userErrors { field message } }
+}
+```

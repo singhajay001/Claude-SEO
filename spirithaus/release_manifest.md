@@ -382,3 +382,90 @@ bourbon. Collection went **14 → 15 products** and now holds both sizes.
 **Measurement note.** A first availability check appeared to find no `availability` in the
 markup. That was my own grep pattern missing the space after the colon, not a site defect —
 both pages carry `"availability": "https://schema.org/InStock"`.
+
+---
+
+## R-014 — Five dead product URLs that were still earning Google impressions, redirected
+
+**Deployed and verified. 2026-12-20.** Found by reconciling the owner's Search Console export
+against the 489-URL inventory: nine URLs in the export's Pages sheet matched nothing in the
+live catalogue. Five of them are **renamed handles whose product still exists**, and all five
+were returning **HTTP 404** while Google continued to show them — two inside the top 25.
+
+| Dead URL (404) | 90-day impressions | Position | Redirected to |
+|---|---|---|---|
+| `/products/brown-brothers-moscato-750ml` | 34 | 51.3 | `/products/brown-brothers-moscato` |
+| `/products/yellow-tail-bubbles-rose-750ml` | 15 | 20.9 | `/products/yellow-tail-bubbles-rose` |
+| `/products/jim-beam-white-label-kentucky-straight-bourbon-1-ltr` | 9 | **13.2** | `/products/jim-beam-white-label-bourbon-1l` |
+| `/products/pepperjack-barossa-shiraz-750ml` | 6 | 41.3 | `/products/pepperjack-barossa-shiraz` |
+| `/products/brown-brothers-prosecco-750ml` | 6 | 48.8 | `/products/brown-brothers-prosecco-nv` |
+
+Each target was confirmed **HTTP 200 and ACTIVE before** the redirect was created. Each mapping
+is the same product under its current handle — no merchandising judgement, no content change,
+no price, stock or catalogue write of any kind.
+
+**Verified after deployment:** all five return **301 in a single hop** to the intended target,
+final status **200**.
+
+| Redirect | ID |
+|---|---|
+| moscato | `gid://shopify/UrlRedirect/625917395190` |
+| yellow tail rosé | `gid://shopify/UrlRedirect/625917427958` |
+| jim beam 1L | `gid://shopify/UrlRedirect/625917460726` |
+| pepperjack | `gid://shopify/UrlRedirect/625917493494` |
+| prosecco | `gid://shopify/UrlRedirect/625917526262` |
+
+**Deliberately not redirected — owner decision needed (see `OWNER_DECISIONS.md` #23):**
+`/products/the-dubliner-irish-whiskey-liqueur` (39 impressions, position 22.1) and
+`/products/somersby-apple-sparkling-cider-10pk` (20 impressions, position 40.6). Both are
+**DRAFT products**, so the 404 is correct behaviour rather than a fault, and whether they
+should be republished or redirected is a stock decision, not a technical one. The Somersby URL
+already 301s to `/collections/all` from a pre-existing rule.
+
+**Not a defect, checked and cleared.** The export lists `https://spirithaus.com.au/` separately
+(75 impressions, position 9.6) and `http://spirithaus.com.au/` (1 impression). Both 301
+correctly toward `https://www.spirithaus.com.au/`. GSC reporting host variants separately on a
+domain property is expected. The http non-www route does take **two hops**
+(`http://spirithaus.com.au` → `https://spirithaus.com.au` → `https://www.spirithaus.com.au/`);
+that is Shopify's own host handling and is not reachable from here.
+
+---
+
+## R-015 — Four 12-digit barcodes normalised to EAN-13, restoring `gtin13` emission
+
+**Deployed and verified. 2026-12-20.** Same change the owner accepted in R-012, applied to the
+rest of the catalogue. **Representation only — every GTIN is unchanged.**
+
+**Why this one matters more than it looks.** The Search Console export shows **Merchant
+listings converting at 25.71% from position 3.34, against 0.28% for product snippets at
+position 51.57** — a 92× difference per impression — but on only 35 impressions in 90 days.
+Free Merchant listings require a GTIN on the offer. The theme emits `gtin13` only for 13-digit
+barcodes (established earlier in this project: `patron-silver` at 12 digits emitted none,
+`monkey-shoulder` at 13 emitted). So a product with a perfectly good barcode stored in 12-digit
+UPC-A form was silently ineligible.
+
+**Complete scan: all 470 variants in the store were read.** Exactly four carried a 12-digit
+barcode. All four are ACTIVE and all four are now padded:
+
+| Product | Before | After | GSC 90-day |
+|---|---|---|---|
+| `patron-silver` | `721733000739` | `0721733000739` | **401 impressions, 5 clicks, pos 45.4** |
+| `hibiki-japanese-harmony` | `080686934035` | `0080686934035` | 94 impressions, pos 58.9 |
+| `patron-anejo` | `721733000715` | `0721733000715` | 59 impressions, pos 59.1 |
+| `tanqueray-no-ten-gin` | `088110158606` | `0088110158606` | 7 impressions, pos 39.9 |
+
+`patron-silver` is the **seventh-highest-impression page on the site**. It was ineligible for the
+store's best-converting Google surface because of a missing leading zero.
+
+**Verified live on all four:** `gtin13` now present in the JSON-LD, page 200, one H1, price and
+`schema.org/InStock` unchanged. Hibiki's inventory quantity re-read at 11, unchanged.
+
+**Not touched, flagged instead:** `st-agnes-vs-brandy-150ml` carries an **8-digit** barcode,
+`93694117`. GTIN-8 is a legitimate GTIN, and padding an EAN-8 is not the same operation as
+padding a UPC-A. Whether this is a real EAN-8 or an internal/truncated code cannot be
+established from here, so nothing was changed. See `OWNER_DECISIONS.md` #25.
+
+**This does not close the GTIN gap.** It fixes the four products that *had* a barcode in the
+wrong form. The larger finding stands unchanged: **250 of 377 product pages emit no `gtin13`
+because no barcode has been entered at all.** That needs supplier data, costs nothing, and is
+now backed by measured evidence rather than inference.
