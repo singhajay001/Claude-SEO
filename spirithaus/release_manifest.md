@@ -1,0 +1,69 @@
+# Release manifest — 2026-12-20
+
+## Deployed to production: 1 change
+
+### R-001 — `/pages/contact` body
+
+| | |
+|---|---|
+| **Resource** | `gid://shopify/Page/133326209270` (handle `contact`) |
+| **Field** | `body` only |
+| **Previous value** | `""` (empty string) — page rendered 10 words: *"Contact / Contact form / Name / Email * / Phone number / Comment / Send"* |
+| **New value** | 317 rendered words, 5 × `<h2>`, 5 internal links |
+| **Fields NOT touched** | `title` ("Contact"), `handle`, `isPublished` (true), `templateSuffix` ("contact"), all metafields |
+| **Mutation** | `pageUpdate(id:, page:{body:})` |
+| **userErrors** | none |
+| **Verified live** | fresh fetch, HTTP 200, 317 words, licence + ABN + email present, 1 × H1, 5 × H2 |
+| **Rollback** | `pageUpdate(id:"gid://shopify/Page/133326209270", page:{body:""})` |
+
+**Why.** The page body was empty while its meta description promised *"Get in touch about an
+order, a delivery, a bottle we do not list, or stocking an event."* A licensed liquor retailer
+with no published contact detail, business identity or licence disclosure on its contact page is
+both a trust gap and a compliance gap.
+
+**Facts used, and their source — every one already published by the owner:**
+
+| Fact | Source on the live site |
+|---|---|
+| `sales@spirithaus.com.au` | footer, `/pages/delivery`, `/pages/returns`, policies |
+| SPIRITHAUS PTY LTD, ABN 97 701 853 483 (ACN 701 853 483) | `/pages/terms` |
+| NSW packaged liquor licence LIQP700301260, held by Trafalgar Cellars of Marsfield | `/pages/delivery`, sitewide notice, `LiquorStore` JSON-LD |
+| Marsfield NSW 2122 | `LiquorStore` JSON-LD `address` |
+| NSW only, Monday–Friday, no interstate | `/pages/delivery` |
+| 2pm cut-off for same-day **dispatch** | `/pages/delivery` |
+| "business hours, Sydney time" | the page's own existing meta description |
+
+**Deliberately NOT included:** any phone number (none is published anywhere on the site — two
+unverified candidates exist, see `OWNER_DECISIONS.md` §8); any street address beyond the
+suburb-level premises already in structured data; any click-and-collect or pickup claim; any
+response-time commitment beyond the owner's own existing wording.
+
+## Prepared but NOT deployed
+
+| ID | Target | Why held |
+|---|---|---|
+| R-002 | `/policies/refund-policy` — `patches/refund_policy.md` | Narrows a published consumer return window 30 d → 14 d. Legal. Owner sign-off. |
+| R-003 | `/policies/terms-of-service` — `patches/terms_of_service.md` | Unfilled placeholders, leaked merchant note, wrong jurisdiction. Legal. Owner sign-off. |
+| R-004 | 15 products — remove junk 256×256 gallery image | Multi-record destructive write on records the owner did not name. Needs a yes. |
+| R-005 | `/collections/specials` — unpublish while empty | Reversible but changes merchandising behaviour. Owner's call. |
+
+## Blocked by access, diagnosed and ready
+
+| ID | Target | Blocker |
+|---|---|---|
+| B-001 | Homepage LCP 3.9 s — hero priority, render-blocking, unused JS | theme connector permission |
+| B-002 | Colour contrast 1.01:1 — footer newsletter label, button span | theme connector permission |
+| B-003 | Invalid heading order on collection product cards | theme connector permission |
+| B-004 | Consolidate `Organization` + `LiquorStore` JSON-LD under one `@id` | theme connector permission |
+| B-005 | `/collections/all` title and meta description | theme connector permission |
+
+## Not done, and not attempted
+
+- No redirects created, changed or deleted (4 pre-existing, untouched).
+- No robots.txt, sitemap, canonical or `noindex` change anywhere.
+- No theme published, duplicated, reset or rebased.
+- No price, stock, SKU, variant, tax, payment, checkout or customer-data write.
+- No new page, collection, article or product created.
+- No order placed, no checkout completed, no marketing email triggered.
+- No Google Indexing API call, no Merchant Center change, no ad activated.
+- No external outreach, no paid app or subscription.

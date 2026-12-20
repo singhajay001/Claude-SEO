@@ -1,0 +1,115 @@
+# Technical SEO audit — SPIRITHAUS
+
+Crawl 2026-12-20. 489 URLs requested, **486 × HTTP 200**, 3 × HTTP 404 (unconfigured Shopify
+policy slots — correct behaviour, not broken links). Crawler identified itself as
+agent-initiated per the store's own `/agents.md`.
+
+## Headline: the technical baseline is strong
+
+The brief anticipated widespread metadata and canonical problems. They are not there. Measured:
+
+| Control | Result | Verdict |
+|---|---|---|
+| Missing `<title>` | **0 / 486** | PASS |
+| Duplicate `<title>` strings | **0** | PASS |
+| Missing meta description | **5 / 486** (3 are 404s, 1 is `/collections/all`, 1 is `/search`) | PASS |
+| Duplicate meta descriptions | **1 pair** (two Absolut vodka variants) | PASS |
+| Pages with 0 `<h1>` | **0** | PASS |
+| Pages with >1 `<h1>` | **0** | PASS |
+| Missing canonical | **0** | PASS |
+| Canonical ≠ self | **1** (`/collections/frontpage` → `/`, correct) | PASS |
+| Erroneous `noindex` / `X-Robots-Tag` | **0** | PASS |
+| Broken internal links introduced | **0** | PASS |
+| Pre-existing broken internal links | **0 found** | PASS |
+| Images missing alt in main content | **0** across all articles | PASS |
+
+Title length 22–76 chars (avg 57); 66 exceed 65. Meta length 82–320; 150 exceed 160. Both are
+rendering heuristics, not Google limits, and the copy is specific and accurate, so no
+mechanical trimming was done.
+
+## Catalog reconciliation — fully closed
+
+| Source | Count |
+|---|---|
+| Shopify `productsCount` | **437** |
+| → `status:active` | **377** |
+| → `status:draft` | **60** |
+| → `status:archived` | 0 |
+| `sitemap_products_1.xml` | **377** |
+| `/products.json` (published) | **377** |
+| Product URLs crawled 200 | **377** |
+
+437 = 377 + 60. The 60 drafts are correctly excluded from the sitemap. **No discrepancy.**
+The homepage's "258 items" referenced in the brief is a front-end display figure, not a
+catalog count.
+
+Collections: 41 in Admin = 41 in sitemap = 41 crawled (+ `/collections/all`). Pages: 29 = 29.
+Articles: 32 + 1 blog index.
+
+## Structured data
+
+Rich and, where checked against live data, **accurate**.
+
+- **377/377 products** carry `Product` + `Offer` + `Brand` + `BreadcrumbList`.
+- **Offer accuracy vs live `products.json`: 0 price mismatches, 0 availability mismatches** across all 377. Offers carry `priceCurrency` AUD, `itemCondition`, `sku`, and `seller` linked by `@id` to the store node.
+- `PeopleAudience` with `suggestedMinAge: 18` sitewide and per product — appropriate for the category.
+- `FAQPage` on delivery and region pages; `Article` on all 32 posts; `WebSite` + `SearchAction` on the homepage.
+- **206 distinct brands**, all real producers.
+
+### Defects found
+
+1. **`Organization` and `LiquorStore` are two disconnected nodes for one business.**
+   `LiquorStore` has `@id … #store`, the licence `identifier`, the premises address and
+   `areaServed`. `Organization` has `sameAs` (Facebook, Instagram, YouTube) and `logo` — but
+   **no `@id`**, so the social profiles and the licensed-entity facts never resolve to the
+   same entity. Consolidating them is low-risk and theme-only. **BLOCKED — no theme access.**
+2. **23 products list the 256×256 site icon as a product image** — 8 have *only* that
+   (no genuine photograph; see `OWNER_DECISIONS.md` §2), 15 carry it as an extra gallery
+   image behind a correct `featuredMedia` (§8).
+3. **250/377 offers carry no GTIN or MPN.** Recommended, not required. Not invented.
+
+### Verified, not a defect
+
+`LiquorStore` markup naming **Trafalgar Cellars of Marsfield, Marsfield NSW 2122** with licence
+**LIQP700301260** was checked against independent sources (the business's own published
+channels and a third-party business directory) and is **genuine**. The store's own
+`/pages/delivery` states the relationship explicitly: *"selling under NSW packaged liquor
+licence LIQP700301260, held by Trafalgar Cellars of Marsfield."* The differing Shopify shop
+record address (Box Hill NSW 2765) is an administrative address, not a contradiction. **No change made.**
+
+## robots.txt and sitemaps
+
+Shopify defaults, unmodified, correct. `sort_by`, `+`/`%2B` and multi-`filter` parameter
+patterns are disallowed — which is the right call for faceted duplication. Sitemap index
+resolves to 6 child sitemaps including `sitemap_agentic_discovery.xml` → `/agents.md`
+(Shopify's UCP/agent-commerce discovery). **Nothing changed.**
+
+## Region-page duplication
+
+13 region pages, 686–1,080 words each — substantial, not doorway pages. Pairwise 8-gram
+Jaccard:
+
+| Pair | Overlap |
+|---|---|
+| Newcastle-Hunter ↔ Wollongong-Illawarra | 0.338 |
+| Central West ↔ Wollongong-Illawarra | 0.334 |
+| Central West ↔ Newcastle-Hunter | 0.322 |
+| Central Coast ↔ Wollongong-Illawarra | 0.320 |
+| Central Coast ↔ Central West | 0.320 |
+| *(12 further pairs 0.18–0.25, all Sydney-metro)* | |
+
+The four **regional** (non-metro) pages cluster at 0.31–0.34 because they share the same
+Australia Post handover terms — which is honest, since the service genuinely is identical.
+The Sydney-metro pages sit lower (0.18–0.25) and carry genuinely local detail (towers and
+concierges, one-way terraces, long driveways). **No consolidation recommended.** Differentiating
+the four regional pages with locality-specific substance would be preferable to merging them,
+and neither action should be taken without Search Console data to show which pages earn impressions.
+
+## Performance — see `baseline_metrics.md`
+
+## Age verification
+
+The storefront serves full content to crawlers without an interstitial blocking indexation;
+`PeopleAudience suggestedMinAge 18` is declared in structured data and the 18+ legal notice
+appears sitewide. Consistent with Google's intrusive-interstitial guidance. **Nothing changed —
+no age control was weakened, bypassed or cloaked.**

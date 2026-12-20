@@ -1,6 +1,32 @@
 # Claude-SEO
 
-SEO working repository for **Trafalgar Supermarket & Cellars** (Shop 5/1 Trafalgar Pl, Marsfield NSW 2122).
+SEO working repository covering two related businesses under the same ownership.
+
+| Project | Domain | Directory |
+|---|---|---|
+| **Trafalgar Supermarket & Cellars** (Shop 5/1 Trafalgar Pl, Marsfield NSW 2122) | `trafalgarsupermarket.com.au` | [`backlinks/`](backlinks/) |
+| **SPIRITHAUS** — online spirits and wine, NSW delivery | `spirithaus.com.au` | [`spirithaus/`](spirithaus/) |
+
+---
+
+## SPIRITHAUS — Project ORGANIC 48 (2026-12-20)
+
+Full SEO and storefront audit, baseline and evidence pack. **Start at
+[`spirithaus/OWNER_DECISIONS.md`](spirithaus/OWNER_DECISIONS.md) — 10 decisions, 3 of them P0.**
+
+- 489 URLs crawled; **461 needed no change**, evidenced per URL. The technical baseline is strong:
+  0 missing or duplicate titles, 0 H1 problems, 0 missing canonicals, 0 broken internal links,
+  SEO 100/100 on 5 Lighthouse templates, and 0 price/availability mismatches across 377 product schemas.
+- **3 × P0, all in live legal documents** — a leaked `[NOTE TO MERCHANT: …]`, 6 unfilled
+  `[INSERT …]` placeholders, a self-contradicting refund policy (30 vs 14 days), and raw Markdown
+  rendering with a broken link.
+- **1 change deployed:** the contact page, whose body was empty.
+- **8 in-stock products have no product photograph.**
+- No GSC / GA4 / CrUX access, so **no organic baseline exists** — and none was invented.
+
+---
+
+## Trafalgar Supermarket & Cellars — backlinks
 
 ## Contents
 

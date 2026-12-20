@@ -1,0 +1,64 @@
+# SPIRITHAUS — SEO & storefront project
+
+Working directory for **SPIRITHAUS** (`www.spirithaus.com.au`), a NSW online spirits and wine
+retailer trading under NSW packaged liquor licence LIQP700301260.
+
+> Separate from the `backlinks/` directory at the repo root, which covers
+> **Trafalgar Supermarket & Cellars** (`trafalgarsupermarket.com.au`) — a related business under
+> the same ownership, but a different domain, catalog and project.
+
+## Read in this order
+
+1. **[`final_report.md`](final_report.md)** — what was found, what shipped, what is blocked.
+2. **[`OWNER_DECISIONS.md`](OWNER_DECISIONS.md)** — **10 decisions needed, 3 of them P0.** Start here if you only read one file.
+3. [`STATUS.md`](STATUS.md) — current state, next actions, how to resume.
+
+## Reference
+
+| Path | What it is |
+|---|---|
+| [`PROJECT_CHARTER.md`](PROJECT_CHARTER.md) | Scope, verified access, decision rights |
+| [`technical_audit.md`](technical_audit.md) | Crawl findings, catalog reconciliation, structured data |
+| [`baseline_metrics.md`](baseline_metrics.md) | Lighthouse baseline + what is NOT AVAILABLE |
+| [`qa_results.md`](qa_results.md) | 12 gates, tests run, limits of the QA |
+| [`release_manifest.md`](release_manifest.md) | Shipped / held / blocked |
+| [`rollback.md`](rollback.md) | The single revert mutation |
+| [`patches/`](patches/) | Ready-to-apply policy patches |
+| [`data/`](data/) | 489-URL inventory, page plan, claim sources, raw crawl |
+| [`tools/crawl.py`](tools/crawl.py) | The crawler, so the numbers can be re-derived |
+
+## Headline findings (2026-12-20)
+
+1. **The technical baseline is strong.** 0 missing/duplicate titles, 0 H1 problems, 0 missing
+   canonicals, 0 broken internal links, SEO 100/100 on 5 templates, and product offer schema
+   that matches live prices and stock with **0 mismatches across 377 products**.
+   **461 of 489 URLs needed no change** — evidenced per URL, not assumed.
+2. **Three P0 defects, all in live legal documents.** Terms of Service publishes an internal
+   `[NOTE TO MERCHANT: …]` note, 5 unfilled `[INSERT …]` placeholders and 4 dead `[LINK]`s, and
+   cites **U.S.** IP law and a **VAT number** for an Australian business. The refund policy
+   contradicts itself (30 vs 14 days), carries `[INSERT RETURN ADDRESS]`, and renders raw
+   Markdown including one broken link.
+3. **The contact page had an empty body.** 10 words, no email, no licence, no business identity —
+   while its meta description promised all three. **Fixed and live.**
+4. **8 in-stock products have no product photograph**, only a 256×256 site icon — including
+   Patrón Silver at $85.99.
+5. **One connector permission blocks the entire remaining technical backlog**: homepage
+   LCP 3.9 s, colour contrast of **1.01:1**, invalid heading order, and an unlinked
+   `Organization`/`LiquorStore` schema graph.
+
+## Constraints honoured
+
+Zero price, stock, SKU, variant, tax, payment, checkout or customer-data writes. No invented
+phone numbers, addresses, ratings, reviews, awards, GTINs or pickup availability. No generated
+substitute product photography. No redirect, robots.txt, sitemap or `noindex` change. No theme
+published. No order placed. **One production write in total**, fully reversible.
+
+## Measurement constraints
+
+- **Google Search Console: NOT AVAILABLE** — service-account key missing. No organic baseline exists.
+- **Bing Webmaster Tools: NOT AVAILABLE** — no account configured.
+- **GA4: NOT CONFIGURED** in this session.
+- **CrUX field data: NOT AVAILABLE** — PageSpeed Insights API quota exhausted (HTTP 429).
+- **Shopify theme files: ACCESS DENIED** — connector needs reconnecting with theme permissions.
+- Lighthouse ran with `fonts.shopifycdn.com`, `shop.app` and Shopify telemetry blocked by the
+  execution sandbox, so lab scores may be optimistic.
