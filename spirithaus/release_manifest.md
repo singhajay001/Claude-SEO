@@ -95,3 +95,33 @@ version linked from **checkout**. The identical replacement is in
 - No order placed, no checkout completed, no marketing email triggered.
 - No Google Indexing API call, no Merchant Center change, no ad activated.
 - No external outreach, no paid app or subscription.
+
+
+---
+
+## R-007 — Detach site icon from 15 product galleries — **DEPLOYED + VERIFIED**
+
+**Authorised by the owner on 2026-12-20.** Carried out with the safeguards they specified.
+
+| Safeguard required | How it was met |
+|---|---|
+| Back up original media associations | `data/product_media_backup_2026-12-20.json`, captured before any write |
+| Verify each product's identity and remaining photography | All 15 read from the Admin API first; `featuredMedia` confirmed a genuine photograph on every one |
+| Never remove a product's only genuine image | Verified: no icon was `featuredMedia` anywhere; `jameson-ipa-edition` retains its single genuine photo |
+| Remove associations, not the global asset | Used `fileUpdate { referencesToRemove }`. `productDeleteMedia` is deprecated and refused. Every file returned `fileStatus: READY` and remains in Files |
+| Verify gallery and structured data after each batch | Pilot of 1 → verified → batch of 6 → batch of 9 → full re-verification of all 15 |
+
+**Scope:** 16 associations across 15 products (`jameson-ipa-edition` had two icons).
+
+**Verification, all passing:**
+- Admin API: 0 icon media remain on any of the 15; `featuredMedia` unchanged on all 15
+- Live `products.json`: icon-as-extra-gallery-image **15 → 0**; clean products **354 → 369**
+- Live JSON-LD on all 15: `Product` + `Offer` + `Brand` intact, no icon in any schema block, price and `InStock` availability unchanged
+- SKU and price re-checked against the pre-change snapshot: **0 mismatches across 15 products**
+- No variant image cleared: all 15 have one variant with no variant-specific image
+
+**Known remaining appearance, not a defect of this change:** the icon still appears in
+related-product carousels and collection grids sitewide, because the **8 products with no
+photograph at all** still use it as their only image. Confirmed on `/products/don-julio-blanco`
+(a card for `espolon-tequila-reposado`) and `/products/patron-anejo` (a card for
+`patron-silver`). This clears only when those 8 receive real photographs.

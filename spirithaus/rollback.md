@@ -67,3 +67,40 @@ Substitute `<PREVIOUS BODY>` with the `pages_returns_before.body` string from
 The raw HTML of all 489 pages was captured during the crawl but is **not committed** — it is
 ~85 MB of third-party-rendered markup. Re-run `tools/crawl.py` against
 `data/url_inventory.csv` to regenerate.
+
+---
+
+## R-007 — Detach 256×256 site icon from 15 product galleries (2026-12-20)
+
+**What changed:** 16 product-media associations removed across 15 products via
+`fileUpdate { referencesToRemove }`.
+
+**What did NOT change:** the icon **files themselves were not deleted**. Every one returned
+`fileStatus: READY` after the change and remains in Files. No price, SKU, stock, variant,
+status, title, description or `featuredMedia` was touched. No variant used an icon as its
+image (all 15 products have a single variant with no variant-specific image), so nothing was
+cleared from any variant.
+
+**Full pre-change state:** `data/product_media_backup_2026-12-20.json` — every product ID,
+`featuredMedia` ID, genuine media IDs, and each icon's media ID, alt text and filename.
+
+**To revert one product**, re-attach its icon file and restore the alt text:
+
+```graphql
+mutation Revert {
+  fileUpdate(files: [
+    { id: "<icon media_id from the backup>",
+      referencesToAdd: ["<product_id from the backup>"],
+      alt: "<alt from the backup>" }
+  ]) { files { id } userErrors { field message code } }
+}
+```
+
+Position within the gallery is not preserved by re-attaching; the icon sat last on every
+product except `jameson-ipa-edition` (positions 2 and 3) and would need reordering with
+`productReorderMedia` if exact order mattered. It would not, since the point of the change was
+to remove it.
+
+**Reverting is not recommended.** The icon carried bottle-describing alt text — e.g.
+*"Talisker Skye Single Malt Whisky, 700mL"* on a 256×256 logo — which is misleading to both
+screen-reader users and image search.
