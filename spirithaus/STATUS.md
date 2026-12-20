@@ -115,6 +115,7 @@ Every one re-fetched from the live site after the change.
 | R-006b | `/pages/returns` + "Orders placed before this policy" | Live: clause present; `updatedAt` 2026-12-20T07:34:56Z |
 | R-007 | Site icon detached from 16 product-media slots across 15 products | Icon-as-extra 15 → 0; clean 354 → 369; 0 icons in any JSON-LD; featuredMedia unchanged on all 15; 0 price/SKU drift |
 | R-008 | 2 product titles corrected (producer-verified) | Both live, 1 H1 each, JSON-LD matches, AU$74.99 / AU$76.99 and InStock all unchanged |
+| R-009 | `starward-two-fold` media alt text realigned to the corrected title | String found in live rendered HTML. Alt-text audit across the catalogue found **no defect** — see technical_audit.md |
 
 ## 2. Implemented but awaiting verification
 

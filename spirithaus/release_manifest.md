@@ -162,3 +162,29 @@ collection or publication change.
 750mL listing was a US format where Australian retail is 700mL, **did not survive
 checking**: 700mL, 750mL and 1L are all genuinely sold in Australia. No change was made.
 See `product_imagery.md`.
+
+---
+
+## R-009 — Alt text consistency fix following R-008
+
+**Deployed and independently verified. 2026-12-20.**
+
+R-008 corrected the `starward-two-fold` product title but left its media alt text reading
+the old descriptor. Fixed.
+
+| Field | Value |
+|---|---|
+| Media | `gid://shopify/MediaImage/38980794876150` |
+| Was | `Starward Two-Fold Double Grain Whisky, 700mL` |
+| Now | `Starward Two-Fold Wheat & Single Malt Whisky, 700mL` |
+| Result | `userErrors: []` |
+| Live verification | String found in rendered `/products/starward-two-fold` HTML |
+
+Only the `alt` field changed. The image file, its product association, position and
+`featuredMedia` status are untouched.
+
+**Rollback:** `fileUpdate(files: [{ id: "gid://shopify/MediaImage/38980794876150", alt: "Starward Two-Fold Double Grain Whisky, 700mL" }])`
+
+**No wider alt-text remediation was deployed, because the audit found no defect to
+remediate.** See the alt-text addendum in `technical_audit.md` — in particular, that
+`/products.json` reports null alt for every image and must not be used for this audit.

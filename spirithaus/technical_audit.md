@@ -169,3 +169,62 @@ synonym cases (`Gifting`/`Gift Bottles`, `Premium & Collabs`/`Bar Collaborations
 any of the 377 products. `data/product_change_manifest.csv` records
 `fields_written_by_this_project = NONE` on every row, and price, SKU, stock and variant counts
 were re-verified unchanged against live data.
+
+---
+
+## Addendum — image alt text audit (2026-12-20)
+
+**Verdict: no defect. Alt text on this store is well maintained.** Recording the audit
+anyway, including a wrong turn of my own, because the wrong turn is reproducible and the
+next person should not repeat it.
+
+### The false alarm
+
+An audit run against the public `/products.json` endpoint reported **532 of 532 product
+images with empty alt text**. That number is wrong and must not be quoted.
+
+**`/products.json` does not populate the `alt` field.** It returns null for every image
+regardless of what is actually set. The "532 missing" was an artefact of the data source,
+not a property of the site. Any alt-text audit built on `products.json` will produce the
+same false result.
+
+### What is actually true
+
+Checked against the Shopify **Admin API**, which is authoritative, and then against the
+**rendered live HTML**:
+
+| Product | Media | Alt text |
+|---|---|---|
+| `karu-savannah-gin` | 5 | All 5 descriptive, e.g. "Karu Savannah Gin 700mL bottle with cheetah label illustration by Heng Design" |
+| `glenfiddich-12-year-old` | 1 | "Glenfiddich 12 Year Old Single Malt Whisky" |
+| `starward-two-fold` | 1 | Descriptive (corrected — see below) |
+
+Three of those alt strings were then grepped out of the live `/products/karu-savannah-gin`
+HTML and **all three were found**, confirming the theme renders gallery alt rather than
+discarding it.
+
+### The 40 "empty alt" images in the live sample are correct
+
+A 12-page live sample found 78 CDN `<img alt>` attributes: 38 descriptive, 40 empty, 0
+filler. The 40 empty ones resolve to **related-product carousel thumbnails** —
+`karu-halo-scorched-salt`, `karu-rested-morita`, `morita-hot-agave`,
+`morita-pineapple-mint-hot-sauce`. These sit inside links whose visible text already names
+the product, so an empty `alt` on the thumbnail is the **correct** accessibility
+treatment: it prevents a screen reader announcing the same product name twice. Filling
+these in would make the page worse, not better.
+
+**Do not "fix" these.**
+
+### Coverage limit, stated honestly
+
+Alt text was verified on **3 products via the Admin API and 12 products via rendered
+HTML**, not all 377. Full catalogue coverage is **not verified**. What is established is
+that alt text is being set, is descriptive where set, and renders correctly — not that
+every one of the 532 images has it. No evidence of a gap was found in the sample.
+
+### One real fix
+
+`starward-two-fold` media alt still read "Starward Two-Fold **Double Grain** Whisky,
+700mL" after the R-008 title correction. That inconsistency was mine, introduced by
+changing the title without the alt. Corrected via `fileUpdate` and **confirmed live** —
+see R-009.

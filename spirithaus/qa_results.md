@@ -50,3 +50,23 @@ is marked PASS without a check that was actually run.
   which was authorised. Checkout navigation was not exercised.
 - No independent red-team agent re-crawled the site. The verification above is self-performed
   with deterministic scripts whose outputs are saved in `data/` for re-checking.
+
+---
+
+## Measurement artefact #3 — `/products.json` reports null alt text
+
+Logged alongside the Lighthouse `errors-in-console` false positive and the self-inflicted
+HTTP 429, so it is not mistaken for a site defect later.
+
+**Symptom:** an alt-text audit over the public `/products.json` snapshot reports
+**532 of 532 product images with empty alt**.
+
+**Cause:** `/products.json` does not populate `alt`. It returns null for every image
+whatever is set in the admin.
+
+**Reality:** verified via the Admin API and by grepping alt strings out of live rendered
+HTML — alt text is present, descriptive, and rendered by the theme. See the addendum in
+`technical_audit.md`.
+
+**Rule:** audit alt text via the Admin API or rendered HTML. **Never via
+`/products.json`.**
