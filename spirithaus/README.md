@@ -23,7 +23,8 @@ retailer trading under NSW packaged liquor licence LIQP700301260.
 | [`qa_results.md`](qa_results.md) | 12 gates, tests run, limits of the QA |
 | [`release_manifest.md`](release_manifest.md) | Shipped / held / blocked |
 | [`rollback.md`](rollback.md) | The single revert mutation |
-| [`competitor_gap.md`](competitor_gap.md) | Feature/trust gap vs 3 verified peers + why no keyword gap exists |
+| [`competitor_gap.md`](competitor_gap.md) | Part 1: feature/trust gap vs 3 verified peers + why no keyword gap exists. Part 2: named-competitor benchmark (Kent Street Cellars, Dan Murphy's, Nicks, Bains Liquor) incl. 3 claims about SPIRITHAUS that did not survive checking |
+| [`product_imagery.md`](product_imagery.md) | The 8 products with no photograph: rights evidenced **0 of 8**, two packaging traps, and 3 product-copy claims checked against producers (2 fixed, 1 refuted) |
 | [`patches/`](patches/) | Ready-to-apply policy patches, incl. the Terms of Service **edit list** |
 | [`data/`](data/) | 489-URL inventory, page plan, keyword map, product manifest, claim sources, raw crawl |
 | [`tools/crawl.py`](tools/crawl.py) | The crawler, so the numbers can be re-derived |

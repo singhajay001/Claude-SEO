@@ -125,3 +125,40 @@ related-product carousels and collection grids sitewide, because the **8 product
 photograph at all** still use it as their only image. Confirmed on `/products/don-julio-blanco`
 (a card for `espolon-tequila-reposado`) and `/products/patron-anejo` (a card for
 `patron-silver`). This clears only when those 8 receive real photographs.
+
+---
+
+## R-008 — Two product title corrections (producer-verified)
+
+**Deployed and independently verified. 2026-12-20.**
+
+Two product titles stated facts the producers' own sites contradict. Both corrected via
+`productUpdate`; both returned `userErrors: []`; both verified live.
+
+| Product | Was | Now | Evidence |
+|---|---|---|---|
+| `starward-two-fold` | Starward Two-Fold **Double Grain** Whisky | Starward Two-Fold **Wheat & Single Malt** Whisky | starward.com.au/products/two-fold — titled "Two-Fold Wheat & Single Malt Whisky", 700mL/40%. Starward now applies "Double Grain Whisky" to **Honeycomb**, a different bottle, shown on that same page. |
+| `espolon-tequila-reposado` | Espol**ó**n Tequila Reposado (acute) | Espol**ò**n Tequila Reposado (grave) | espolontequila.com brand module and image alt text both use the grave accent. |
+
+SEO titles updated to match. `handle` unchanged on both, so **no URL changed and no
+redirect was needed**.
+
+**Post-change verification, both products, fetched live:**
+
+| Check | starward-two-fold | espolon-tequila-reposado |
+|---|---|---|
+| HTTP | 200 | 200 |
+| `<title>` | Starward Two-Fold Wheat & Single Malt Whisky 700ml \| SPIRITHAUS | Espolòn Tequila Reposado 700ml \| Los Altos \| SPIRITHAUS |
+| H1 count | 1 | 1 |
+| JSON-LD `name` | matches title | matches title |
+| Price | AU$74.99 **unchanged** | AU$76.99 **unchanged** |
+| Availability | InStock **unchanged** | InStock **unchanged** |
+| Brand node | Starward Whisky, intact | Destiladora San Nicolás, intact |
+
+Nothing else was touched: no price, stock, SKU, variant, description, tag, vendor,
+collection or publication change.
+
+**Deliberately not changed in the same pass — `patron-xo-cafe`.** A third claim, that its
+750mL listing was a US format where Australian retail is 700mL, **did not survive
+checking**: 700mL, 750mL and 1L are all genuinely sold in Australia. No change was made.
+See `product_imagery.md`.

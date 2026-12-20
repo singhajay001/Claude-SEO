@@ -104,3 +104,27 @@ to remove it.
 **Reverting is not recommended.** The icon carried bottle-describing alt text — e.g.
 *"Talisker Skye Single Malt Whisky, 700mL"* on a 256×256 logo — which is misleading to both
 screen-reader users and image search.
+
+---
+
+## R-008 — Revert the two product title corrections
+
+Restores both titles and SEO titles exactly as they were before 2026-12-20. Safe to run
+whole or in part; `handle` was never changed, so nothing depends on ordering.
+
+```graphql
+mutation {
+  a: productUpdate(product: {
+    id: "gid://shopify/Product/9512978284790",
+    title: "Starward Two-Fold Double Grain Whisky",
+    seo: { title: "Starward Two-Fold Double Grain Whisky 700ml | SPIRITHAUS" }
+  }) { product { id title } userErrors { field message } }
+  b: productUpdate(product: {
+    id: "gid://shopify/Product/9512978874614",
+    title: "Espolón Tequila Reposado",
+    seo: { title: "Espolón Tequila Reposado 700ml | Los Altos | SPIRITHAUS" }
+  }) { product { id title } userErrors { field message } }
+}
+```
+
+Note `b` restores the **acute** accent (Espol**ó**n), which is what was live before.

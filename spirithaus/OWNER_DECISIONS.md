@@ -270,3 +270,63 @@ the brief forbids.
 The only legitimate route is collecting real post-purchase reviews, which needs an app, which
 is **a spend requiring your approval**. Until then this gap stands, and it is recorded rather
 than papered over.
+
+---
+
+## 14. Identify `tequila-blu` — blocks its product page entirely
+
+**What I need: producer, NOM number, volume and expression.**
+
+"Tequila Blu" does not resolve to a confirmed brand or producer. Of the eight products
+with no photograph, this is the only one where the **product itself** could not be
+identified — the other seven are known bottles awaiting a licensed image.
+
+No image can be sourced for a bottle nobody can name. Sourcing a plausible blue-bottled
+tequila photograph would be presenting a guess as a fact, which decision #2 explicitly
+forbade. Nothing else on this page can move until this is answered.
+
+## 15. `patron-xo-cafe` — discontinued; two questions
+
+**Verified: Patrón XO Cafe is discontinued globally.** Australian retailers say so
+plainly — Cellars Market ("DISCONTINUED / Last Stock!"), Kogan/My Liquor Online
+("(Discontinued)"), Paul's Liquor ("considered a collectors item as this range has since
+been discontinued").
+
+**a) Should the page say so?** "Discontinued — final stock" is true, is a real reason to
+buy now, and needs nothing invented. It is the only honest scarcity signal available
+anywhere in this catalogue. I have not added it, because whether to merchandise a
+discontinued line that way is a commercial call, not a copy fix.
+
+**b) What volume is actually in stock?** The listing says 750mL. A claim that this was a
+US-only format was **checked and refuted** — 700mL, 750mL and 1L are all genuinely sold in
+Australia. So the listing may well be right. Only stock on hand can settle it, and I did
+not change it on a guess.
+
+Also note: Bacardi is unlikely to supply fresh photography for a discontinued line. The
+rights request for this one should expect "no".
+
+## 16. How to get photographs for the eight products
+
+**Rights evidenced: 0 of 8.** Finding high-resolution images is trivial; being permitted
+to publish them is the blocker, and no agent can clear it. Two routes:
+
+- **Request rights from each brand owner.** Free, slow, seven requests (plus `tequila-blu`
+  once identified). For Monkey Shoulder and Patrón Silver, ask explicitly which packaging
+  is current for Australia — both are mid-livery-change and most images in circulation
+  show the old bottle.
+- **Photograph the stock yourself.** You hold the bottles. Owner-shot photography needs no
+  permission, is unambiguously yours, and sidesteps both packaging traps because you would
+  be photographing the bottle that actually ships. **For eight products this is very
+  probably faster, and it is the route I would take.**
+
+Costs no money either way. See `product_imagery.md`.
+
+## 17. Move RTDs and flavoured liqueurs out of `/collections/whisky`
+
+Verified on your own collection page: it currently lists **Canadian Club Lemon Crush 4.8%
+375mL cans** (single, 6-pack and carton) and **Sheep Dog Peanut Butter Whiskey** alongside
+Lagavulin and Yamazaki.
+
+Moving these into their own collections would sharpen the premium positioning and the
+topical focus of the whisky collection. **Costs nothing, needs no access, no theme work** —
+it is purely a merchandising decision, which is why it is yours and not mine.

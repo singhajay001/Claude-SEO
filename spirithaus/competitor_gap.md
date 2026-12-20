@@ -189,3 +189,157 @@ At the listed costs a first pass is roughly **120–150 credits**. That is a spe
 needs approval before anything is run. Restoring the Search Console service-account key
 costs nothing and would give real query data for this site — **that is the cheapest and
 highest-value unlock available.**
+
+---
+
+# Part 2 — Named-competitor benchmark (owner decision #4)
+
+Owner decision #4 named **Kent Street Cellars, Dan Murphy's, Nicks Wine Merchants and
+Bains Liquor** and asked for a benchmark independent of Search Console, identifying
+"actionable opportunities rather than simply listing competitor features".
+
+**Method and its limits.** 14 pages fetched in full (JSON-LD read from the rendered page)
+plus 6 searches. Claims below are marked **[F]** = a page I read, or **[S]** = a search
+snippet only. **No competitor's rankings, search volumes, traffic, Lighthouse scores or
+Core Web Vitals were measured — for anyone, including SPIRITHAUS.** Those remain NOT
+AVAILABLE for the reasons in Part 1. What follows is a structural benchmark, not a
+visibility benchmark. "Search visibility for representative keywords", which decision #4
+also asked for, could not be done and is not reported.
+
+**Bains Liquor** resolved to **bainsliquor.com.au** — family-owned, premium spirits,
+Australia-wide, on Shopify [F]. A directory listing places it in Guildford NSW with "over
+17 years" in the trade [S only — not confirmed on their own site].
+
+Also fetched for context: thewhiskyhub.com.au, hiliquor.com.au.
+
+## Three claims about SPIRITHAUS that did not survive checking
+
+Recording these because the benchmark is only useful if its errors are visible. All three
+were checked against SPIRITHAUS's own live `/collections/whisky`.
+
+1. **"SPIRITHAUS exposes only Price, Availability, Category and Country facets."**
+   **Wrong — and badly so.** The page exposes **eight** facet groups:
+   `producer`, `region`, `style`, `volume_ml`, `category`, `country`, `price`,
+   `availability`. That is *more* than Kent Street Cellars' five (Age, Brand, Country,
+   Size, Category), and Producer / Region / Style / Volume are exactly the axes a spirits
+   buyer wants. **This is a SPIRITHAUS strength, not a gap.** The recommendation to
+   "deepen faceting" is withdrawn.
+
+2. **"The Category facet renders raw Shopify taxonomy codes (`fb-1-1-5-9`) instead of
+   readable labels."** **Not confirmed.** Those codes exist in the page *source* — inside
+   script/JSON data, which is normal Shopify behaviour — but appear in **no visible text
+   node and no HTML attribute**. The rendered facet labels are clean: Availability,
+   Category, Country, Price, Region, Style, Volume (ml). Nothing to fix.
+
+3. **The claim that SPIRITHAUS's 32 articles are a differentiator** was already corrected
+   in Part 1 to *parity*, not advantage. It stays corrected: Kent Street Cellars runs a
+   tagged journal and Nicks runs a reference library going back to 2009 [S].
+
+**One real defect the benchmark missed, found while checking it:** the `producer` facet
+label renders **lowercase** while all seven others are title case. One-word template fix,
+blocked with the rest on theme access.
+
+## Where competitors genuinely have assets SPIRITHAUS lacks
+
+Ranked by commercial value. Effort and dependency stated honestly.
+
+**1. Customer reviews — the one universal gap, and the biggest.**
+Kent Street Cellars shows 4.7 from 4,586 reviews site-wide and emits `AggregateRating` on
+the product [F]. Dan Murphy's shows 83 reviews with a 1–5 histogram and "88% would
+recommend", also with `AggregateRating` [F]. Bains runs a Google Reviews widget [F]. The
+Whisky List publishes a dated reviews hub (Part 1). SPIRITHAUS has **none anywhere**, so
+377/377 products are ineligible for review stars in the SERP while competitors are
+eligible on head terms.
+*Needs: money (subscription) + theme access + owner choice of platform.* Unchanged from
+Part 1 — this still costs money and is still not authorised.
+
+**2. Repair the Organization / LiquorStore node split; decide on a phone number.**
+SPIRITHAUS emits `LiquorStore` with an `@id` and the licence number, plus a second
+`Organization` node **with no `@id`** — so the two never resolve to one entity [F]. Nicks
+emits a single `OnlineStore` with `@id`, `legalName`, email and two telephone
+contactPoints, and repeats it as `seller` inside every Offer [F]. Kent Street Cellars
+publishes a landline in JSON-LD [F].
+*Low effort. Needs theme access + an owner decision on publishing a phone number* —
+tracked as decision #10, and both named premium competitors publish one.
+
+**3. GTIN on 250/377 offers.** Kent Street Cellars emits `gtin`/`gtin13` [F]; Dan
+Murphy's and Nicks emit `sku` only [F]. GTIN materially affects product rich results and
+free Merchant listings for exactly the branded-bottle queries this catalogue competes on.
+*Needs supplier barcode data — owner side. No theme access, no money.* This is the best
+value-per-dollar item on the list.
+
+**4. `ItemList` on collections.** Dan Murphy's emits an `ItemList` of ~19 Products on
+`/list/whisky` [F]. Kent Street Cellars, Bains and Hi Liquor emit nothing on collections;
+Whisky Hub emits only `Organization` [F]. SPIRITHAUS emits `BreadcrumbList` only.
+*Low effort, theme access only.* Would put SPIRITHAUS ahead of every specialist in the set.
+
+**5. Distillery / brand landing pages.** Kent Street Cellars runs `/collections/{brand}-range`
+with house narratives and a brand-story block on each product page [F]; Hi Liquor runs one
+collection per independent bottler [F]; Nicks nests brands six levels deep [F]. SPIRITHAUS
+carries `Brand` in product JSON-LD but has no brand landing page.
+*High effort (writing), theme access, no money.* The largest genuinely new indexable
+surface available.
+
+**6. Postcode-to-zone delivery table.** Kent Street Cellars publishes a zones page and a
+live postcode calculator with an explicit dry-zone/RSA refusal message [F]; Barrel & Batch
+publishes exact restricted postcodes (Part 1). SPIRITHAUS's $15/$20/$25 zones are not
+matched to a published postcode list.
+*Low–medium effort, theme access.* The one area where NSW-only focus beats national scale
+— Nicks even disclaims "no guaranteed delivery times" [F].
+
+## Where SPIRITHAUS is ahead — do not "fix" these
+
+1. **Technical hygiene is the best in the set.** 0 missing/duplicate titles, 0 H1 problems,
+   0 missing canonicals, 0 broken internal links, 0 JSON-LD parse errors across 486 pages.
+   Against that: **Dan Murphy's ships "Web site created using create-react-app" as its live
+   meta description** on both list and product pages, and serves **two H1s** on
+   `/list/whisky` [F]. **Nicks ships empty product meta descriptions and `og:description`**,
+   and its homepage H1 is a Google badge widget label [F]. **Bains reuses one site-wide
+   meta description** and has whitespace in its `<title>` [F]. Whisky Hub has broken product
+   name templates ("…Scotch Whiskyml", an empty `()`) [F].
+2. **Product structured data.** Product+Offer+Brand+BreadcrumbList on 377/377, 0 price
+   mismatches, 0 availability mismatches. Kent Street Cellars emits **two conflicting
+   Product nodes**, one with a malformed image URL [F]. Nicks omits `AggregateRating`
+   despite displaying a score [F]. **Bains and Hi Liquor emit no JSON-LD at all** [F].
+3. **Machine-readable licence disclosure.** `LiquorStore` carrying licence
+   `LIQP700301260`, legalName, PostalAddress, areaServed and an 18+ `PeopleAudience` [F].
+   **No competitor fetched publishes a licence number in structured data.** Keep verbatim.
+4. **Eight crawlable facet groups** — see correction 1 above.
+5. **Per-product merchandiser rationale** and genuine collection copy, cross-linked to
+   sub-collections and editorial [F]. No competitor fetched does anything comparable.
+   Nicks' nearest equivalent is a 4,690-word published rating methodology [F] — evidence
+   the market rewards a defensible house point of view.
+6. **Mobile SEO 100/100 and CLS 0** on all five templates, while **Dan Murphy's disables
+   pinch-zoom** (`user-scalable=0`, a WCAG 1.4.4 risk) [F].
+
+**Caution on items 1 and 5 together:** marking up first-party merchandiser notes as
+`Review` would be a structured-data compliance problem, because they are not customer
+feedback. Ship reviews as genuine customer reviews; keep the merchandiser notes editorial.
+
+## Two merchandising calls, no SEO work required
+
+- **Catalogue purity.** Verified on SPIRITHAUS's own `/collections/whisky`: it contains
+  **Canadian Club Lemon Crush 4.8% 375mL cans** (single, 6-pack and carton) and **Sheep Dog
+  Peanut Butter Whiskey** alongside Lagavulin and Yamazaki [F]. Moving RTDs and flavoured
+  liqueurs into their own collections would sharpen both the premium positioning and the
+  topical focus. Costs nothing, needs no access — purely a merchandising decision.
+- **Scale is not winnable and should not be chased.** 58 whiskies against Kent Street
+  Cellars' 1,409 results and Dan Murphy's 693 [F]. The strategy that follows from this
+  benchmark is curation, licence transparency, delivery clarity and reviews — not breadth.
+
+## Still NOT VERIFIED
+
+- Every competitor's rankings, volumes, traffic, Lighthouse and Core Web Vitals. Not
+  measured for anyone.
+- **Bains Liquor:** JSON-LD confirmed absent on the homepage [F]; product page, delivery
+  fees, free-shipping threshold, returns window and licence number all unverified.
+- **Dan Murphy's:** homepage not fetched; delivery fees unverified; the ID-at-delivery
+  requirement is **[S] only**.
+- **Nicks:** returns terms, licence number and ABN unverified; one product page only.
+- **Kent Street Cellars:** no age-verification requirement appears on its shipping page —
+  absence of evidence, not evidence of absence. Blog volume is **[S] only**.
+- **Whisky Hub, Hi Liquor:** one page each.
+- **Review legitimacy:** review counts and text were read as displayed. Whether any
+  competitor's reviews are genuine, or whether its `AggregateRating` matches its review
+  set, was not and cannot be verified. Dan Murphy's displays "1-4 of 76 reviews" against a
+  schema `reviewCount` of 83 — observed, unexplained.
