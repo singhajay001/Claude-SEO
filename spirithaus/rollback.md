@@ -189,3 +189,31 @@ mutation { productVariantsBulkUpdate(
 
 Then delete the redirect in **admin → Content → URL Redirects**, or:
 `urlRedirectDelete(id: "gid://shopify/UrlRedirect/625914314998")`
+
+---
+
+## R-013 — Restore the `duplicate-do-not-publish` tag
+
+Only tags changed, so these two calls restore the exact prior state.
+
+```graphql
+mutation {
+  jb: tagsAdd(id: "gid://shopify/Product/10320666296566",
+              tags: ["duplicate-do-not-publish"]) {
+    node { ... on Product { handle tags } } userErrors { field message } }
+  jd: tagsAdd(id: "gid://shopify/Product/10320668459254",
+              tags: ["duplicate-do-not-publish"]) {
+    node { ... on Product { handle tags } } userErrors { field message } }
+}
+```
+
+To also undo the Bourbon & Tennessee membership fix (removes the 1L from that collection
+again, leaving it inconsistent with its own 700ml sibling):
+
+```graphql
+mutation { tagsRemove(id: "gid://shopify/Product/10320668459254", tags: ["bourbon"]) {
+  node { ... on Product { handle tags } } userErrors { field message } } }
+```
+
+Smart-collection membership reindexes asynchronously — allow about two minutes before
+re-reading the collection, as observed when the tag was added.

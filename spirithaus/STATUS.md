@@ -119,6 +119,7 @@ Every one re-fetched from the live site after the change.
 | R-010 | RTD + flavoured liqueur reclassified out of Whisky (retag; all collections are rule-based) | Whisky 60→58, Canned Cocktails 13→14, Liqueurs 7 unchanged. Live pages confirm. Prices, SKUs, inventory, variants, handles all unchanged |
 | R-011 | `espolon-tequila-reposado` media alt realigned to the corrected brand spelling | `userErrors: []`, alt field only |
 | R-012 | Chivas Regal 12 duplicate resolved: one product, one price, one URL | 301 single hop to `/products/chivas-regal-12`; survivor 200, 1 H1, self-canonical, **one offer $59.99 InStock**, `gtin13` restored; duplicate DRAFT not deleted; retired URL out of sitemap; all internal links repointed. **No price written** |
+| R-013 | Incorrect `duplicate-do-not-publish` tag removed from the two 1L products (owner decision #18b); Jack Daniel's 1L also added to Bourbon & Tennessee for consistency with its own 700ml sibling | Dependency check first: no collection rule (41/41 read), Flow not installed, `autoPublish` false on all 3 channels, sync app holds zero scopes. Both ACTIVE and purchasable after the write; prices, SKUs, barcodes, cost, variants, inventory and publication status unchanged. Bourbon collection 14→15 |
 
 ## 2. Implemented but awaiting verification
 
@@ -164,13 +165,12 @@ needs a decision first except the phone number (decision #10).
 
 ## 5. Outstanding — owner input required
 
-17 decisions in `OWNER_DECISIONS.md`. The ones that actually block work:
+22 decisions in `OWNER_DECISIONS.md`. The ones that actually block work:
 
 - **#14 `tequila-blu` identity** — blocks that product page entirely
 - **#16 photograph route** for the 8 products — rights evidenced **0 of 8**; self-shooting
   is free and probably faster
 - **#15 `patron-xo-cafe`** — discontinued; whether to say so, and actual volume in stock
-- **#17 RTDs in `/collections/whisky`** — free, no access needed, purely merchandising
 - **#10 phone number** — both named premium competitors publish one
 - **#13 reviews platform** — costs money; the single largest competitive gap; **not
   authorised, not purchased**
@@ -188,3 +188,87 @@ competitor work was completed on public structural evidence only, as decision #3
 
 Organic ranking, indexation and revenue movement are **not** gates here and have not been
 claimed. The 48-hour frame is a work plan, not elapsed time.
+
+
+## R-012 and R-013 — the owner's follow-up checks, answered
+
+**Barcode representation changed; the GTIN did not.** Recorded explicitly, as the owner
+asked. R-012 rewrote the surviving variant's barcode from `080432402931` (UPC-A, 12 digits)
+to `0080432402931` (EAN-13, 13 digits). These are the **same GTIN**: EAN-13 is UPC-A with a
+leading zero, and the check digit is unchanged. Nothing about the physical product, the
+supplier's barcode or the scanned value changed. The rewrite exists only because the theme
+emits `gtin13` for 13-digit barcodes and nothing for 12-digit ones, and retiring the record
+that happened to hold the 13-digit form would otherwise have dropped `gtin13` from this
+product's markup. The 12-digit form is preserved in `rollback.md`.
+
+**No inventory was stranded and nothing is double-counted.** Verified directly rather than
+assumed. Both records point at **separate inventory items**
+(`52884467122422` survivor, `53064788082934` retired). Both have `tracked: false`, and at
+the single location `SPIRITHAUS Dispatch` both read **on_hand 0, available 0, committed 0**.
+So there was never any tracked stock on either record: moving one to DRAFT could not strand
+sellable units, and because the two inventory items are distinct and both sit at zero,
+no quantity is counted twice. Untracked variants sell regardless of quantity, which is why
+the survivor still reports `availableForSale: true` at quantity 0 — the same measurement
+artefact already recorded in `qa_results.md` (#4).
+
+**Gross margin, computed as the owner directed.** Margin is a ratio, so when cost and price
+sit on the same GST basis the GST cancels out and the figure is identical whether you divide
+both by 1.1 or neither. The store is configured `taxesIncluded: true`, so displayed prices
+include GST. Which basis the stored cost uses is **not recorded anywhere in Shopify** — the
+`Cost per item` field carries no tax flag. The catalogue answers it by inference: across
+300 variants read, cost sits at almost exactly **0.68 × the GST-inclusive price** on a large
+cluster of items — `penfolds-grange` 31.85%, `krug-vintage` 31.83%, `dow-s-30-year-old-tawny-port`
+31.99%, `jim-beam-white-label-bourbon-1l` 32.16%, `jack-daniels-old-no-7-tennessee-whiskey-1l`
+31.97%. A 32% house target falls out exactly only if cost and price share one basis, which is
+strong evidence that they do. **This is inference from catalogue arithmetic, not a confirmed
+accounting fact**, and the owner's own condition — confirm the $52.49 landed cost and its GST
+treatment — still stands.
+
+On that basis:
+
+| | Margin | Notes |
+|---|---|---|
+| `chivas-regal-12` at **$59.99** (live now) | **12.50%** | $7.50 a bottle |
+| The retired record at $76.99 | 31.82% | essentially the 32% house target |
+| Price that would give 32% at a $52.49 cost | **$77.19** | if cost is on the same basis as price |
+| Same, if $52.49 turns out to be GST-exclusive | $84.91 | and $59.99 would then be only 3.75% |
+
+**No price was written, and none will be** until the owner confirms. Retaining
+`chivas-regal-12` required no price write, because it was already at $59.99.
+
+**Low-margin items found while checking** — reported, not acted on, because the owner
+directed that the 32% target not be applied automatically to every product. Two are
+**priced below recorded cost**: `four-pillars-navy-strength-gin` $99.99 against $103.37
+(**−3.38%**) and `ink-gin` $69.00 against $69.13 (**−0.19%**). Below 15%:
+`glenfiddich-18-year-old` 5.48%, `nikka-from-the-barrel` 7.04%, `monkey-shoulder` 7.90%,
+`yamazaki-12-year-old` 8.14%, `patron-silver` 10.50%, `hakushu-12-year-old` 11.40%,
+`jose-cuervo-especial-reposado` 11.51%, `chivas-regal-12` 12.50%,
+`brown-brothers-prosecco-nv` 12.81%, `chivas-regal-18` 14.63%,
+`glenfiddich-12-year-old` 14.98%. These are read from 300 of roughly 437 variants, so the
+list is **not exhaustive** — it is what surfaced while answering the Chivas question.
+
+## Blockers re-tested 2026-12-20, both still in place
+
+| Blocker | How tested | Result |
+|---|---|---|
+| Shopify legal policies | Read the connector's granted access scopes directly | Holds `read_legal_policies`, **not** `write_legal_policies`. No mutation attempted this round — the scope list is conclusive, so there was no reason to fire a write that would be refused |
+| Theme files | `theme_bash` against the **unpublished** `spirithaus-theme/staging` theme, read-only `ls` | Refused: *"This connector requires additional permissions. The user needs to reconnect it from connector settings."* No theme file has been read or written at any point in this project |
+
+Restoration steps for both are in `permissions_restore.md`. Until the first is restored the
+two policy records cannot be deployed from here by any route — a URL redirect cannot stand in,
+because `/policies/refund-policy` resolves to a real record and Shopify redirects do not fire
+on paths that resolve. The paste-ready files remain the only path, and the acceptance test
+stays `tools/verify_policies.py` reporting **19 PASS**.
+
+## Findings noted while working, deliberately not acted on
+
+Surgical scope: these surfaced incidentally and are not part of any instruction given, so
+they are recorded rather than changed.
+
+- `jim-beam-white-label-zero-sugar-cola` — a 375mL premixed RTD (`productType: Ready to
+  Drink`) sitting in `/collections/bourbon` and in **no** RTD collection, because it is
+  tagged `ready-to-drink` but not `canned`. Same defect class as R-010, but in a collection
+  the owner's decision #17 did not name. One-line fix if wanted: add `canned`, remove
+  `bourbon`.
+- `pure-blonde-low-carb-lager-24-pack` — ACTIVE, published, and in **zero** collections.
+  There is no beer collection among the 41, so it is reachable only by search and sitemap.

@@ -326,3 +326,59 @@ evidence from sales favouring either record.
 at that price. **Open for the owner:** at the recorded $52.49 cost, $59.99 is a **12.5%
 gross margin** ($7.50); $76.99 would be 31.8% ($24.50). Whether 12.5% is acceptable is a
 commercial decision and is not mine — see decision #18.
+
+---
+
+## R-013 — Incorrect `duplicate-do-not-publish` tag removed (owner decision #18b)
+
+**Deployed and verified. 2026-12-20.** Two ACTIVE 1L products were carrying a tag that
+marked them as duplicates. They are **not** duplicates: both are 1L bottles priced
+proportionately against the store's own 700ml listings of the same line. The tag was
+mislabelled and the store was ignoring it, so nothing was broken — this was housekeeping.
+
+**Dependency check before writing** (the owner required proof that nothing relies on the tag):
+
+| Dependency | Checked how | Result |
+|---|---|---|
+| Collection rules | Read the rule conditions of **all 41** collections | **No rule references the tag.** Every rule keys on a different tag, a vendor, or a price |
+| Shopify Flow | Listed every app installed on the store | **Flow is not installed** — no workflow can exist |
+| Publishing automation | `publications.autoPublish` on all three channels | **false** on Online Store, POS and Shop |
+| Apps / integrations | Read each installed app's granted access scopes | `SpiritHaus product sync` holds **zero** access scopes, so it cannot read or write products at all. `Search & Discovery` holds `write_products`, and its live facet config uses eight metafield-driven groups, none of them this tag |
+| Webhooks | `webhookSubscriptions` | Empty. **Caveat recorded:** this query only returns webhooks owned by the querying app, so it cannot prove another app has none. The access-scope evidence above is the stronger check |
+
+**Writes — `tagsRemove` / `tagsAdd`, not `productUpdate`,** so only the named tag moved and
+no other field was sent at all:
+
+| Product | Before | After |
+|---|---|---|
+| `jim-beam-white-label-bourbon-1l` | `bourbon, duplicate-do-not-publish, mixers, spirits, whisky` | `bourbon, mixers, spirits, whisky` |
+| `jack-daniels-old-no-7-tennessee-whiskey-1l` | `duplicate-do-not-publish, mixers, spirits, tennessee-whiskey, whisky` | `bourbon, mixers, spirits, tennessee-whiskey, whisky` |
+
+**Second change, and why.** The owner's acceptance criterion was that both products remain
+"correctly classified". The Jack Daniel's 1L was **not**: it was missing from
+`/collections/bourbon` ("Bourbon & Tennessee") because that collection's rule matches the
+tag `bourbon`, and the 1L was tagged `tennessee-whiskey` while **its own 700ml sibling and
+Jack Daniel's Tennessee Honey are both tagged `bourbon`**. Adding `bourbon` follows the
+store's own established convention for that collection and makes the two sizes consistent.
+`productType` stays `Whiskey`, so no bourbon category claim is published in structured data,
+and the page copy still states plainly that Old No. 7 is Tennessee whiskey rather than
+bourbon. Collection went **14 → 15 products** and now holds both sizes.
+
+**Verification, all live and after the writes:**
+
+| Check | Jim Beam 1L | Jack Daniel's 1L |
+|---|---|---|
+| Admin status | ACTIVE | ACTIVE |
+| Live page | 200, one H1 | 200, one H1 |
+| Price | $86.99 unchanged | $108.99 unchanged |
+| JSON-LD availability | `schema.org/InStock` | `schema.org/InStock` |
+| `gtin13` | `5010278101311` | `0082184045367` |
+| Add to cart | present | present |
+| SKU / barcode / cost / variant / inventory | unchanged | unchanged |
+| Published to Online Store, POS, Shop | yes | yes |
+| Collections | whisky, spirits, bourbon | whisky, spirits, **bourbon (new)** |
+| Tag present anywhere on the store | **no product carries it now** | — |
+
+**Measurement note.** A first availability check appeared to find no `availability` in the
+markup. That was my own grep pattern missing the space after the colon, not a site defect —
+both pages carry `"availability": "https://schema.org/InStock"`.

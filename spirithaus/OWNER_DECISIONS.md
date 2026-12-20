@@ -405,3 +405,76 @@ shot the photography register already calls for. I have published neither "Repos
 
 What SPIRITHAUS's own copy does establish: 100% blue agave (not a mixto), ASM Liquor,
 distilled in Mexico, master distiller Agustín Sánchez.
+
+---
+
+## 21. Chivas Regal 12 — the landed cost and its GST basis
+
+**Status: open. R-013 touched no price and no price will be written without a yes here.**
+
+The owner set the condition: confirm the $52.49 recorded landed cost and its GST treatment
+before changing the selling price, and compute margin on a GST-exclusive basis against a 32%
+reference target.
+
+**What Shopify can and cannot tell us.** The store is `taxesIncluded: true`, so the $59.99 on
+the page includes GST. The `Cost per item` field — $52.49 on both Chivas records — has **no
+tax flag at all**, so Shopify cannot say which basis it is on. That is the question only the
+owner's purchase records can settle.
+
+**Margin is a ratio, so the GST cancels when both sides share a basis.** Dividing price and
+cost by 1.1 gives the same percentage as dividing neither. The two possible answers are:
+
+| If $52.49 is… | Margin at $59.99 | Price needed for 32% |
+|---|---|---|
+| on the same (GST-inclusive) basis as the price | **12.50%** — $7.50 a bottle | **$77.19** |
+| GST-exclusive, while the price includes GST | **3.75%** | $84.91 |
+
+**Catalogue evidence points to the first row.** Across 300 variants, cost sits at almost
+exactly 0.68 × the GST-inclusive price on a large cluster: `penfolds-grange` 31.85%,
+`krug-vintage` 31.83%, `dow-s-30-year-old-tawny-port` 31.99%, and — directly relevant — the
+two 1L products in R-013 at 32.16% and 31.97%, and the **retired** Chivas record at 31.82%.
+A 32% target lands exactly only when cost and price share one basis. This is arithmetic
+inference, **not** a confirmed accounting fact.
+
+**What this implies, if the inference holds.** $76.99 was the house formula applied correctly;
+$59.99 was not. The record kept on evidence is the one priced below the house target, which
+is why this needs a decision rather than an automatic correction — the owner expressly said
+not to apply 32% to every product.
+
+**Three questions:**
+
+1. Is $52.49 the current landed cost, and is it GST-inclusive or GST-exclusive?
+2. Is 12.5% acceptable on this line (a volume blend, and the single cheapest route into
+   Chivas on the site), or should it move toward the $77.19 house price?
+3. If it moves, does the published price change, or does the cost need renegotiating first?
+
+Nothing here is urgent in the SEO sense — one product, one price and one URL are already
+correct and verified. This is purely commercial.
+
+---
+
+## 22. Products priced at or below recorded cost
+
+**Status: open. Reported only — no price was touched.**
+
+Found while answering decision #21, on the same ratio basis. Two products are **priced below
+their recorded cost**:
+
+| Product | Price | Recorded cost | Margin |
+|---|---|---|---|
+| `four-pillars-navy-strength-gin` | $99.99 | $103.37 | **−3.38%** |
+| `ink-gin` | $69.00 | $69.13 | **−0.19%** |
+
+And eleven more below 15%: `glenfiddich-18-year-old` 5.48%, `nikka-from-the-barrel` 7.04%,
+`monkey-shoulder` 7.90%, `yamazaki-12-year-old` 8.14%, `patron-silver` 10.50%,
+`hakushu-12-year-old` 11.40%, `jose-cuervo-especial-reposado` 11.51%, `chivas-regal-12`
+12.50%, `brown-brothers-prosecco-nv` 12.81%, `chivas-regal-18` 14.63%,
+`glenfiddich-12-year-old` 14.98%.
+
+**Read from 300 of roughly 437 variants, so this list is not exhaustive.** It is what
+surfaced while checking the Chivas question, not a completed pricing audit. Some of these
+may be deliberate — loss leaders, cost figures that are stale, or allocation lines held at
+a keen price. Two sit below cost, which is worth a look whatever the reason.
+
+A full margin pass across every variant is a contained piece of work if wanted. It needs no
+new access and spends nothing.
