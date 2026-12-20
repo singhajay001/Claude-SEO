@@ -24,9 +24,10 @@ retailer trading under NSW packaged liquor licence LIQP700301260.
 | [`release_manifest.md`](release_manifest.md) | Shipped / held / blocked |
 | [`rollback.md`](rollback.md) | The single revert mutation |
 | [`competitor_gap.md`](competitor_gap.md) | Feature/trust gap vs 3 verified peers + why no keyword gap exists |
-| [`patches/`](patches/) | Ready-to-apply policy patches |
+| [`patches/`](patches/) | Ready-to-apply policy patches, incl. the Terms of Service **edit list** |
 | [`data/`](data/) | 489-URL inventory, page plan, keyword map, product manifest, claim sources, raw crawl |
 | [`tools/crawl.py`](tools/crawl.py) | The crawler, so the numbers can be re-derived |
+| [`tools/verify_policies.py`](tools/verify_policies.py) | Re-checks the 3 legal documents live; run after pasting |
 
 ## Headline findings (2026-12-20)
 

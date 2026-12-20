@@ -77,3 +77,23 @@ Then diff `fresh_crawl.csv` against `data/raw_crawl_2026-12-20.csv` to see what 
 Last successful operation: `pageUpdate` on `gid://shopify/Page/133808652534` (`/pages/returns`),
 verified live. The one failed operation, `shopPolicyUpdate`, was **denied before execution** —
 nothing was written and no state is ambiguous. No write is pending or partially applied.
+
+## Verification you can run yourself
+
+```bash
+python3 -I tools/verify_policies.py
+```
+
+Read-only; fetches the three legal documents and asserts. As of 2026-12-20 it reports
+**7 PASS, 12 FAIL** — every pass is `/pages/returns`, which was deployed; every failure is in
+the two records that need the `write_legal_policies` scope and must be pasted by hand.
+It will read all-pass once both admin pastes are done.
+
+## The two manual steps, in order
+
+1. **Refund policy** — paste `patches/refund_policy_PASTE_INTO_ADMIN.html` into
+   [Settings → Policies](https://admin.shopify.com/store/1312wd-hk/settings/legal), HTML view.
+   Do this **first**: the Terms of Service edit list links to this record.
+2. **Terms of service** — apply `patches/terms_of_service_EDIT_LIST.md` in the same place.
+   Start with edit A1, which deletes the `[NOTE TO MERCHANT: …]` sentence currently being
+   served to customers.

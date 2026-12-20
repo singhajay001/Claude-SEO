@@ -205,6 +205,7 @@ Correlation with a release date is not causation.
 | `rollback.md` | The single revert mutation; proof nothing else was written |
 | `patches/refund_policy.md` | Ready-to-apply patch, Options A and B |
 | `patches/terms_of_service.md` | Placeholder resolution, verified values, open questions |
+| `patches/terms_of_service_EDIT_LIST.md` | Exact find/replace edits for the Terms of Service |
 | `data/url_inventory.csv` | 489 URLs × 19 crawl fields |
 | `data/page_plan.csv` | 489 rows: action, rationale, old, new, evidence, rollback key, status |
 | `data/keyword_map.csv` | 489 rows: theme, intent, derivation basis; demand columns NOT AVAILABLE |
@@ -213,6 +214,7 @@ Correlation with a release date is not causation.
 | `data/policy_bodies_before_2026-12-20.json` | Verbatim pre-change refund policy body |
 | `data/raw_crawl_2026-12-20.csv` | Raw crawl output |
 | `tools/crawl.py` | The crawler, so every number here can be re-derived |
+| `tools/verify_policies.py` | Live re-check of the 3 legal documents; 7/26 pass today |
 
 ---
 

@@ -66,6 +66,11 @@ fee" term. The new policy defers these to the Delivery and Photo ID policies —
 
 ## 2. **P0 — `/policies/terms-of-service` is publishing unfilled placeholders and an internal note**
 
+> **Exact edits are now written out in [`patches/terms_of_service_EDIT_LIST.md`](patches/terms_of_service_EDIT_LIST.md).**
+> Six items are resolvable from facts already on your own site; two need you (address, phone);
+> one is for your adviser (governing law); one is **not** a defect and must be left alone.
+> Re-verify afterwards with `python3 -I tools/verify_policies.py`.
+
 
 **Not in the original brief. This is the more serious of the two policy defects.**
 
